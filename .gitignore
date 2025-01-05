@@ -1,0 +1,65 @@
+# =========================================
+# GitHub configuration
+# =========================================
+/.github
+
+# =========================================
+# .NET 8 / ASP.NET Core
+# =========================================
+**/bin/
+**/obj/
+*.user
+*.suo
+*.csproj.user
+*.pdb
+*.log
+*.tmp
+*.bak
+
+# Build artifacts
+*.Publish.xml
+*.pubxml
+*.dbmdl
+
+# Visual Studio / JetBrains Rider folders
+.vs/
+.idea/
+
+# User secrets & sensitive config
+secrets.json
+appsettings.*.json
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+# =========================================
+# Angular 18
+# =========================================
+
+# Node modules
+node_modules/
+
+# Angular CLI/Vite build cache
+.angular/
+.cache/
+
+# Build output
+dist/
+out-tsc/
+tmp/
+
+# =========================================
+# Editor / OS-specific
+# =========================================
+.vscode/
+*.sublime-*
+.DS_Store
+Thumbs.db
+
+# =========================================
+# Dependency lock files
+# =========================================
+yarn.lock
+pnpm-lock.yaml
