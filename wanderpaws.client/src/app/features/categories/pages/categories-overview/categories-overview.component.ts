@@ -1,11 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { CategoryService } from '../../services/category.service';
-import { CategoryDto, DeleteCategoryCommand, GetCategoriesQuery } from '../../models/category.model';
+import { CategoryDto } from '../../models/category.model';
 import { NotificationService } from '../../../../core/services/notification.service';
-import { TreeNode } from 'primeng/api';
 import { UserService } from '../../../auth/services/user.service';
-import { GetUserByIdQuery, UserDto } from '../../../auth/models/user.model';
-import { LoaderComponent } from '../../../../core/components/loader/loader.component';
+import { GetCurrentUserQuery, UserDto } from '../../../auth/models/user.model';
 import { LoaderService } from '../../../../core/services/loader.service';
 import { FormControl, FormGroup } from '@angular/forms';
 
@@ -16,15 +13,14 @@ import { FormControl, FormGroup } from '@angular/forms';
 })
 export class CategoriesOverviewComponent implements OnInit {
   userForm: FormGroup;
-
-  userName: string = "check";
+  // initialFormValue: UserDto | null = null;
+  private initialFormValue?: UserDto;
 
   visible: boolean = false;
 
   selectedCategory: CategoryDto | undefined;
 
   constructor(
-    private categoryService: CategoryService,
     private userService: UserService,
 
     private loaderService: LoaderService,
@@ -32,7 +28,7 @@ export class CategoriesOverviewComponent implements OnInit {
   ) {
     this.userForm = new FormGroup({
       fullName: new FormControl(''),
-      email: new FormControl(''),
+       email: new FormControl({ value: '', disabled: true }),
       phoneNumber: new FormControl('')
     });
   }
@@ -45,29 +41,38 @@ export class CategoriesOverviewComponent implements OnInit {
   // }
 
   ngOnInit(): void {
-    this.loaderService.loadingOn();
-    const query: GetUserByIdQuery = {};
-
-    this.userService.getUserById(query).subscribe({
-      next: (data: UserDto) => {
-        this.loaderService.loadingOff();
-        this.userForm.patchValue(data);
-        console.log(data);
-      },
-      error: (error) => {
-        this.loaderService.loadingOff(); // Važno - ugasi loader i u error slučaju
-        console.error('Error loading user:', error);
-        // Opciono: prikaži poruku korisniku
-      }
-
-
+    this.loadUser();
+    
       // this.categoryService.getCategories(query).subscribe({
       //   next: (data: CategoryDto[]) => {
       //     console.log(data); // You can use this data to update the component state
       //     this.data = data; // Update the data array with the fetched categories
       //   }
       // });
+  }
+
+  loadUser(){
+    this.loaderService.loadingOn();
+    const query: GetCurrentUserQuery = {};
+
+    this.userService.getCurrentUser(query).subscribe({
+      next: (data: UserDto) => {
+        this.loaderService.loadingOff();
+
+        this.userForm.patchValue(data);
+        this.initialFormValue = data;
+      },
+      error: (error) => {
+        this.loaderService.loadingOff();
+        console.error('Error loading user:', error);
+      }
     })
+  }
+
+  resetForm() {
+    if (this.initialFormValue) {
+      this.userForm.patchValue(this.initialFormValue);
+    }
   }
 
   updateProfile() {
@@ -90,23 +95,23 @@ export class CategoriesOverviewComponent implements OnInit {
     console.log("dodavanje")
   }
 
-  deleteCategory(): void {
+  // deleteCategory(): void {
 
-    if (this.selectedCategory?.id !== undefined) {
-      let command: DeleteCategoryCommand = {
-        id: this.selectedCategory.id
-      };
+  //   if (this.selectedCategory?.id !== undefined) {
+  //     let command: DeleteCategoryCommand = {
+  //       id: this.selectedCategory.id
+  //     };
 
-      this.categoryService.deleteCategory(command).subscribe(
-        (response) => {
-          this.notificationService.showSuccess(response)
+  //     // this.categoryService.deleteCategory(command).subscribe(
+  //     //   (response) => {
+  //     //     this.notificationService.showSuccess(response)
 
-          //Ažuriranje UI-a (npr. uklanjanje obrisanog elementa iz liste)
-          //this.categories = this.categories.filter((category) => category.id !== response.deletedId);
-        }
-      )
-    }
-  }
+  //         //Ažuriranje UI-a (npr. uklanjanje obrisanog elementa iz liste)
+  //         //this.categories = this.categories.filter((category) => category.id !== response.deletedId);
+  //       }
+  //     )
+  //   }
+  // }
 
   showDialog(): void {
     this.visible = true;

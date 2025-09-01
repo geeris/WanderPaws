@@ -25,11 +25,15 @@ export class RegisterFormComponent {
   ) { }
 
   register(): void {
-    this.authService.registerUser(this.user).subscribe(
-      (response) => {
+    this.authService.registerUser(this.user).subscribe({
+      next: (response) => {
         this.notificationService.showSuccess(response) // Check why it returns Header: Success, Message: [object][object]
         this.router.navigateByUrl('/')
+      },
+      error: (error) => {
+        console.error('Registration failed:', error);
+        this.notificationService.showError("Failed to register user");
       }
-    )
+    })
   }
 }

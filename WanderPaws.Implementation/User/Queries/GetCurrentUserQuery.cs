@@ -11,11 +11,7 @@ namespace WanderPaws.Implementation.User.Queries
         {
             public async Task<UserDto> Handle(GetCurrentUserQuery request, CancellationToken cancellationToken)
             {
-                var check = contextAccessor.HttpContext.User.Identity.Name;
-
-                var loginUser = await userService.GetUserByEmailAsync(check);
-
-                return await userService.GetUserByIdAsync(loginUser.Id);
+                return await userService.GetUserByEmailAsync(contextAccessor.HttpContext.User.Identity.Name, cancellationToken); // TO DO: Improve the usage to ID
             }
         }
     }

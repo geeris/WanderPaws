@@ -1,8 +1,8 @@
-﻿using WanderPaws.Application.DTOs.Auth;
+﻿using MediatR;
+using System.Security.Claims;
+using WanderPaws.Application.DTOs.Auth;
 using WanderPaws.Application.Exceptions;
 using WanderPaws.Application.Interfaces;
-using MediatR;
-using System.Security.Claims;
 
 namespace WanderPaws.Implementation.Auth.Queries
 {
@@ -16,7 +16,7 @@ namespace WanderPaws.Implementation.Auth.Queries
     {
         public async Task<LoginResult> Handle(LoginUserQuery request, CancellationToken cancellationToken)
         {
-            var user = await userService.GetUserByEmailAsync(request.Email);
+            var user = await userService.GetUserLoggingDetailsByEmailAsync(request.Email, cancellationToken);
 
             if (user == null || !passwordService.VerifyPassword(request.Password, user.Password))
             {

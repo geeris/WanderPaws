@@ -1,9 +1,9 @@
-<div class="flex justify-content-between">
-  <h2> Edit Profile </h2>
+<div>
+  <div class="flex justify-content-between">
+  <h2> Basic Information </h2>
   <img src="/" alt="Profile Picture" />
 </div>
 
-<div>
   <form [formGroup]="userForm" (ngSubmit)="updateProfile()">
     <!-- E-mail Field -->
     <div class="field">
@@ -11,7 +11,7 @@
         <p-inputGroupAddon>
           <i class="pi pi-at"></i>
         </p-inputGroupAddon>
-        <input pInputText placeholder="E-mail" id="email" name="email" formControlName="email" aria-describedby="email-help" required
+        <input pInputText placeholder="E-mail" id="email" name="email" [disabled]="true" formControlName="email" aria-describedby="email-help" required
           class="w-full p-2 border-1 border-solid surface-border border-round" />
       </p-inputGroup>
     </div>
@@ -41,6 +41,23 @@
     <!-- <app-map></app-map> -->
 
     <!-- Register Button -->
-    <button pButton pRipple label="Update Profile" type="submit" class="w-full p-2 mb-3 primaryButtonColor"></button>
+     <div class="flex justify-content-end gap-2">
+      <button pButton pRipple label="Cancel" type="button" (click)="resetForm()" class="p-2" severity="secondary" [raised]="true"></button>
+      <button pButton pRipple label="Update Profile" type="submit" [disabled]="true" class="p-2 primaryButtonColor" [raised]="true"></button>
+     </div>
+    
   </form>
+</div>
+
+<div>
+  <div class="flex">
+  <h2> My Pets </h2>
+  <div class="flex flex-row flex-wrap gap-2">
+    <div class="flex flex-column justify-content-center">
+      <span class="pet-profile"> F </span>
+      <span> Pet name </span>
+    </div>
+    
+  </div>
+</div>
 </div>

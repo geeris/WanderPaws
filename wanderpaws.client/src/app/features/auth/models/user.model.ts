@@ -6,7 +6,7 @@ export interface CreateUser {
   confirmPassword: string;
 }
 
-export interface GetUserByIdQuery{
+export interface GetCurrentUserQuery{
 
 }
 

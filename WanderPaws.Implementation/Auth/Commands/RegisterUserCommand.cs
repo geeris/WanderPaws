@@ -18,20 +18,22 @@ namespace WanderPaws.Implementation.Auth.Commands
     {
         public async Task<Unit> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
         {
-            var userExists = await userService.UserExistsAsync(request.Email);
+            var userExists = await userService.UserExistsAsync(request.Email, cancellationToken);
 
             if (userExists)
             {
                 throw new BadRequestException("Username already exists");
             }
 
-            await userService.RegisterUserAsync(new RegisterUserDto
+            var user = new RegisterUserDto
             {
                 Email = request.Email,
                 FullName = request.FullName,
                 PhoneNumber = request.PhoneNumber,
                 Password = request.Password
-            });
+            };
+
+            await userService.RegisterUserAsync(user, cancellationToken);
 
             return Unit.Value;
         }

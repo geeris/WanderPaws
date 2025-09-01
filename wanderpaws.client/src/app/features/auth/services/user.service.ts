@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
-import { CreateUser, GetUserByIdQuery, UserDto } from '../models/user.model';
+import { CreateUser, GetCurrentUserQuery, UserDto } from '../models/user.model';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 
@@ -14,7 +14,7 @@ export class UserService {
   //   return this.http.post<string>(`${environment.apiUrl}/api/auth/register`, command);
   // }
 
-   getUserById(query: GetUserByIdQuery): Observable<UserDto> {
+   getCurrentUser(query: GetCurrentUserQuery): Observable<UserDto> {
         return this.http.get<UserDto>(`${environment.apiUrl}/api/user`)
     }
 }
