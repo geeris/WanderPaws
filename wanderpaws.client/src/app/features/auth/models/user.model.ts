@@ -5,3 +5,15 @@ export interface CreateUser {
   password: string;
   confirmPassword: string;
 }
+
+export interface GetUserByIdQuery{
+
+}
+
+export interface UserDto{
+    id: number;
+    fullName: string;
+    email: string;
+    phoneNumber: string;
+    createdAt: Date
+}

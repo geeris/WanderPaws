@@ -14,6 +14,7 @@ Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "wanderpaws.client", "wander
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WanderPaws.Application", "WanderPaws.Application\WanderPaws.Application.csproj", "{6C97DF39-EA84-48BC-B610-76E048BDB617}"
 	ProjectSection(ProjectDependencies) = postProject
+		{663A0AE1-141F-40C0-B51C-CB9B5CE7B395} = {663A0AE1-141F-40C0-B51C-CB9B5CE7B395}
 		{B1268952-EEA4-4A6E-88EE-3BF42ED3E173} = {B1268952-EEA4-4A6E-88EE-3BF42ED3E173}
 	EndProjectSection
 EndProject
@@ -27,6 +28,7 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WanderPaws.Implementation", "WanderPaws.Implementation\WanderPaws.Implementation.csproj", "{1450759A-FAC8-4EF8-AD73-758B38A2329C}"
 	ProjectSection(ProjectDependencies) = postProject
 		{6C97DF39-EA84-48BC-B610-76E048BDB617} = {6C97DF39-EA84-48BC-B610-76E048BDB617}
+		{B1268952-EEA4-4A6E-88EE-3BF42ED3E173} = {B1268952-EEA4-4A6E-88EE-3BF42ED3E173}
 	EndProjectSection
 EndProject
 Global

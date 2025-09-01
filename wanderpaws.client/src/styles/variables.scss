@@ -1,18 +1,18 @@
-$websiteBackground: #f0f8ea; //website background
-$navbarHeader:#d4a373;
+// $websiteBackground: #f0f8ea; //website background
+// $navbarHeader:#d4a373;
 
-$postAndDialogBackground:#fff;
+// $postAndDialogBackground:#fff;
 
-$profile: #e6f4ea; //profile background
-$border: #ffcccb; // border
-$icons: #a67c52;
-$hover: #3e6b57;
+// $profile: #e6f4ea; //profile background
+// $border: #ffcccb; // border
+// $icons: #a67c52;
+// $hover: #3e6b57;
 
-$primaryButton: #5e8b7e; // primary button
-$headings: #4f4a3d;
-$text: #333333;
+// $primaryButton: #5e8b7e; // primary button
+// $headings: #4f4a3d;
+// $text: #333333;
 
-// option 2
+// // option 2
 
 $websiteBackground1: #fceed1; // website background
 $navbarHeader1:#ff8c42;
@@ -27,4 +27,17 @@ $hover1: #e67e22;
 $headings1:#754c24; 
 $primaryButton1: #ff8c42; // primary button
 $text1: #4a4a4a; // hover effects and notifications
+
+:root {
+  --logo: url('/assets/logo/Logo.png');
+  --logoIcon: url('/assets/logo/LogoIcon.png');
+
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  --background-color: #fceed1;
+  --icon-color: #d2691e;
+  --heading-color: #754c24;
+  --font-color: #4a4a4a;
+}
+
+
 

@@ -1,0 +1,21 @@
+:root {
+  --surface-ground: #fceed1; /* website background */
+  --surface-card: #fff; /* post and dialog background */
+  --surface-overlay: #fff;
+  --surface-border: #ff8c42;
+  --text-color: #4a4a4a;
+  --text-color-secondary: #754c24; /* headings */
+
+  --primary-color: #ff8c42;
+  --primary-color-text: #ffffff;
+
+  --highlight-bg: #e67e22; /* hover */
+  --highlight-text-color: #ffffff;
+
+  --focus-ring: 0 0 0 0.2rem rgba(255, 140, 66, 0.3);
+
+  /* Custom use cases */
+  --custom-profile-bg: #ffe8d6;
+  --custom-icons: #d2691e;
+  --navbar-bg: #ff8c42;
+}

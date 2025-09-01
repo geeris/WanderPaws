@@ -1,7 +1,7 @@
-﻿using WanderPaws.Application.Exceptions;
+﻿using MediatR;
+using WanderPaws.Application.DTOs;
+using WanderPaws.Application.Exceptions;
 using WanderPaws.Application.Interfaces;
-using WanderPaws.Domain.Entities;
-using MediatR;
 
 namespace WanderPaws.Implementation.Auth.Commands
 {
@@ -25,7 +25,7 @@ namespace WanderPaws.Implementation.Auth.Commands
                 throw new BadRequestException("Username already exists");
             }
 
-            await userService.RegisterUserAsync(new User
+            await userService.RegisterUserAsync(new RegisterUserDto
             {
                 Email = request.Email,
                 FullName = request.FullName,

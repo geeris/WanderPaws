@@ -1,5 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using WanderPaws.Application.DTOs;
+using WanderPaws.Implementation.User.Queries;
 
 namespace WanderPaws.Server.Controllers
 {
@@ -7,6 +9,10 @@ namespace WanderPaws.Server.Controllers
     [ApiController]
     public class UserController(IMediator mediator) : ControllerBase
     {
-        
+        [HttpGet]
+        public async Task<UserDto> GetCurrentUser([FromQuery] GetCurrentUserQuery request)
+        {
+            return await mediator.Send(request);
+        }
     }
 }

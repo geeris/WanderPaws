@@ -14,13 +14,15 @@ import { LayoutComponent } from './components/layout/layout.component';
 import { RouterModule } from '@angular/router';
 import { MenubarModule } from 'primeng/menubar';
 import { AvatarModule } from 'primeng/avatar'
-
 import { DividerModule } from 'primeng/divider';
 import { SharedModule } from "../shared/shared.module";
+import { LoaderComponent } from './components/loader/loader.component';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
+
 
 @NgModule({
-  declarations: [FooterComponent, HeaderComponent, NavComponent, LayoutComponent],
-  exports: [FooterComponent, HeaderComponent],
+  declarations: [FooterComponent, HeaderComponent, NavComponent, LayoutComponent, LoaderComponent],
+  exports: [FooterComponent, HeaderComponent, LoaderComponent],
   imports: [
     CommonModule,
     MenubarModule,
@@ -28,7 +30,8 @@ import { SharedModule } from "../shared/shared.module";
     RouterModule,
     SharedModule,
     DividerModule,
-    SharedModule
+    SharedModule,
+    ProgressSpinnerModule,
 ],
   providers: [
     {

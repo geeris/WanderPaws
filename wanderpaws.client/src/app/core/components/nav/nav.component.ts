@@ -22,25 +22,11 @@ export class NavComponent {
         icon: 'pi pi-box',
         routerLink: ['/categories'],
       },
-      
-        {
-          label: 'Profile',
-          icon: 'pi pi-user',
-          items: [
-            {
-              label: 'Overview',  //my info/account details/summary
-              routerLink: ['/dashboard'],
-            },
-            {
-              label: 'My pets',
-              routerLink: ['/categories'],
-            },
-            {
-              label: 'Logout',
-              command: () => authService.logout()
-            }
-          ]
-        },
+      {
+        label: 'Logout',
+        icon: 'pi pi-logout',
+        command: () => authService.logout()
+      }
     ];
   }
 

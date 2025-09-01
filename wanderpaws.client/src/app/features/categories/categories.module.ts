@@ -12,6 +12,9 @@ import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { DropdownModule } from 'primeng/dropdown';
+import { InputGroupModule } from 'primeng/inputgroup';
+import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 // import { IconField } from 'primeng/iconfield'
 // import { InputIcon } from 'primeng/inputicon'
@@ -32,10 +35,12 @@ import { DropdownModule } from 'primeng/dropdown';
     TagModule,
     ToolbarModule,
 
+    FormsModule, ReactiveFormsModule,
     ButtonModule,
     DialogModule,
     InputTextModule,
     DropdownModule,
+     InputGroupModule, InputGroupAddonModule,
     // IconField,
     // InputIcon
   ]

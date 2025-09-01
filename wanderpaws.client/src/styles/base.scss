@@ -1,36 +1,40 @@
 @import 'variables.scss';
 
-app-root, body{
+app-root,
+body {
     margin: 0 !important;
     padding: 0 !important;
 }
 
-a{
-    text-decoration: none;
-    color: $text1;
-}
+body {
+    background-color: var(--background-color) !important;
+    font-family: var(--font-family);
 
-body{
     font-size: 14px;
-    color: $text1;
+    color: var(--text-color);
 }
 
-.fontSize12{
-    font-size:13px;
+a {
+    text-decoration: none;
+    // color: var(--text-color);
 }
 
-.primaryButtonColor{
-    background-color: $primaryButton1;
+
+
+
+.fontSize12 {
+    font-size: 13px;
 }
 
-body{
-    background-color: $websiteBackground1;
+.pi {
+    color: var(--icon-color);
 }
 
-.pi{
-    color: $icons1;
-}
-
-h1, h2, h3, h4, h5, h6{
-    color: $headings1;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--heading-color);
 }

@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { ToastComponent } from './components/toast/toast.component';
 import { ToastModule } from 'primeng/toast';
 import { FooterLinkListComponent } from './components/footer-link-list/footer-link-list.component';
+import { MapComponent } from './components/map/map.component';
 
 @NgModule({
   declarations: [
     ToastComponent,
-    FooterLinkListComponent
+    FooterLinkListComponent,
+    MapComponent
   ],
   imports: [
     CommonModule,
@@ -17,6 +19,7 @@ import { FooterLinkListComponent } from './components/footer-link-list/footer-li
     ToastModule,
     ToastComponent,
     FooterLinkListComponent,
+    MapComponent
   ]
 })
 export class SharedModule { }

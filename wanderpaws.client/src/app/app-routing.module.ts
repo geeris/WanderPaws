@@ -25,7 +25,11 @@ const routes: Routes = [
   {
     path: '**',
     redirectTo: 'auth'
-  } // Redirect unknown routes to 'auth'
+  }, // Redirect unknown routes to 'auth'
+  {
+    path: '#',
+    redirectTo: 'dashboard' // ?
+  }
 ];
 
 @NgModule({

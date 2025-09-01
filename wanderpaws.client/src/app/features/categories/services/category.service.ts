@@ -10,6 +10,10 @@ import { environment } from '../../../../environments/environment';
 export class CategoryService {
     constructor(private http: HttpClient) { }
 
+    // getUserById(query: GetUserByIdQuery): Observable<UserDto[]> {
+    //     return this.http.get<UserDto[]>(`${environment.apiUrl}/api/user`)
+    // }
+
     getCategories(query: GetCategoriesQuery): Observable<CategoryDto[]> {
         return this.http.get<CategoryDto[]>(`${environment.apiUrl}/api/category`);
     }

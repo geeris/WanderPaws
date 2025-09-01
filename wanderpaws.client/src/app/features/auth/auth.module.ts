@@ -13,19 +13,20 @@ import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
 import { RegisterPageComponent } from './pages/register-page/register-page.component';
+import { SharedModule } from "../../shared/shared.module";
 
 @NgModule({
   declarations: [RegisterFormComponent, LoginFormComponent, LoginPageComponent, RegisterPageComponent],
   imports: [
     CommonModule,
     AuthRoutingModule,
-    
     FormsModule, ReactiveFormsModule,
     ButtonModule, Button,
     CheckboxModule,
     InputTextModule,
     FloatLabelModule,
     InputGroupModule, InputGroupAddonModule,
-  ]
+    SharedModule
+]
 })
 export class AuthModule { }

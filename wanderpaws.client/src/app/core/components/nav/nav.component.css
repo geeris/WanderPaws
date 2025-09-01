@@ -36,3 +36,7 @@
     /* transition: none !important; */
     /* Uklanja animaciju */
 /* } */
+
+.report-pet{
+    background-color: var(--primary-color);
+}
