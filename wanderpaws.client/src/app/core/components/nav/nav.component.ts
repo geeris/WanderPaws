@@ -20,7 +20,7 @@ export class NavComponent {
       {
         label: 'Profile',
         icon: 'pi pi-box',
-        routerLink: ['/categories'],
+        routerLink: ['/profile'],
       },
       {
         label: 'Logout',

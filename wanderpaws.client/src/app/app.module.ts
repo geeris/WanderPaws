@@ -8,7 +8,7 @@ import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
 import { AuthModule } from './features/auth/auth.module';
 import { DashboardComponent } from './features/dashboard/components/dashboard/dashboard.component';
-import { CategoriesModule } from './features/categories/categories.module';
+import { UserProfileModule } from './features/userProfile/user-profile.module';
 import { DashboardModule } from './features/dashboard/dashboard.module';
 import { SharedModule } from './shared/shared.module';
 
@@ -24,7 +24,7 @@ import { SharedModule } from './shared/shared.module';
     BrowserAnimationsModule,
     CoreModule,
     AuthModule,
-    CategoriesModule,
+    UserProfileModule,
     DashboardModule,
     SharedModule
   ],

@@ -1,14 +1,14 @@
-﻿using WanderPaws.Application.DTOs.Auth;
-using WanderPaws.Application.DTOs.JWT;
-using WanderPaws.Application.Interfaces;
-using WanderPaws.Implementation.Auth.Commands;
-using WanderPaws.Implementation.Auth.Queries;
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
+using WanderPaws.Application.DTOs.Auth;
+using WanderPaws.Application.DTOs.JWT;
+using WanderPaws.Application.Interfaces;
+using WanderPaws.Implementation.Auth.Commands;
+using WanderPaws.Implementation.Auth.Queries;
 
 namespace WanderPaws.Server.Controllers
 {
@@ -25,10 +25,8 @@ namespace WanderPaws.Server.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterUserCommand request)
         {
-
             var result = await mediator.Send(request);
             return Ok(new { message = "The user account has been successfully created." });
-
         }
 
         //public IActionResult Index()

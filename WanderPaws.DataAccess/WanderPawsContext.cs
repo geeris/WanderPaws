@@ -1,5 +1,5 @@
-﻿using WanderPaws.Domain.Entities;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using WanderPaws.Domain.Entities;
 
 namespace WanderPaws.DataAccess
 {
@@ -42,33 +42,30 @@ namespace WanderPaws.DataAccess
             modelBuilder.ApplyConfigurationsFromAssembly(this.GetType().Assembly);
         }
 
-        //public override int SaveChanges()
-        //{
+        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            foreach (var entry in ChangeTracker.Entries())
+            {
+                if (entry.Entity is BaseActiveEntity e)
+                {
+                    switch (entry.State)
+                    {
+                        case EntityState.Added:
+                            e.CreatedAt = DateTime.Now;
+                            e.ModifiedAt = null;
+                            e.DeletedAt = null;
+                            e.IsActive = true;
+                            break;
 
-        //    foreach (var entry in ChangeTracker.Entries())
-        //    {
-        //        if (entry.Entity is Entity e)
-        //        {
-        //            switch (entry.State)
-        //            {
-        //                case EntityState.Added:
-        //                    e.CreatedAt = DateTime.Now;
-        //                    e.ModifiedAt = null;
-        //                    e.ModifiedBy = null;
-        //                    e.DeletedAt = null;
-        //                    e.DeletedBy = null;
-        //                    e.IsActive = true;
-        //                    break;
+                        case EntityState.Modified:
+                            e.ModifiedAt = DateTime.Now;
+                            break;
+                    }
+                }
+            }
 
-        //                case EntityState.Modified:
-        //                    e.ModifiedAt = DateTime.Now;
-        //                    break;
-        //            }
-        //        }
-        //    }
-        //    return base.SaveChanges();
-        //}
-
+            return await base.SaveChangesAsync(cancellationToken);
+        }
 
         public DbSet<User> Users { get; set; }
         //public DbSet<Account> Accounts { get; set; }

@@ -49,15 +49,42 @@
   </form>
 </div>
 
-<div>
-  <div class="flex">
-  <h2> My Pets </h2>
-  <div class="flex flex-row flex-wrap gap-2">
-    <div class="flex flex-column justify-content-center">
-      <span class="pet-profile"> F </span>
-      <span> Pet name </span>
-    </div>
+<p>user-profile works!</p>
+
+<div class="profile-container">
+  <p-tabView class="profile-tabs">
+    <p-tabPanel header="Lični podaci" leftIcon="pi pi-user">
+      <div class="tab-content">
+        <!-- <app-user-info [user]="user"></app-user-info> -->
+      </div>
+    </p-tabPanel>
     
-  </div>
-</div>
+    <p-tabPanel leftIcon="pi pi-heart">
+      <ng-template pTemplate="header">
+        <span>Moji ljubimci</span>
+        <!-- <p-badge 
+          *ngIf="petsCount > 0" 
+          [value]="petsCount.toString()" 
+          severity="info">
+        </p-badge> -->
+      </ng-template>
+      <div class="tab-content">
+        <!-- <app-my-pets></app-my-pets> -->
+      </div>
+    </p-tabPanel>
+    
+    <p-tabPanel leftIcon="pi pi-file">
+      <ng-template pTemplate="header">
+        <span>Moje objave</span>
+        <!-- <p-badge 
+          *ngIf="postsCount > 0" 
+          [value]="postsCount.toString()" 
+          severity="success">
+        </p-badge> -->
+      </ng-template>
+      <div class="tab-content">
+        <!-- <app-my-posts></app-my-posts> -->
+      </div>
+    </p-tabPanel>
+  </p-tabView>
 </div>

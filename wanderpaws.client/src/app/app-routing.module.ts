@@ -18,8 +18,8 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'categories',
-    loadChildren: () => import('./features/categories/categories.module').then(m => m.CategoriesModule),
+    path: 'profile',
+    loadChildren: () => import('./features/userProfile/user-profile.module').then(m => m.UserProfileModule),
     canActivate: [AuthGuard]
   },
   {
