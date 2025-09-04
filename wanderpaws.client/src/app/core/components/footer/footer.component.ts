@@ -4,7 +4,7 @@ import { FooterLinkList } from '../../../shared/models/footer-link-list.model';
 @Component({
   selector: 'app-footer',
   templateUrl: './footer.component.html',
-  styleUrl: './footer.component.css'
+  styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
   footerLinks: FooterLinkList[] = [

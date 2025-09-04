@@ -4,7 +4,7 @@ import { AuthService } from '../../../features/auth/services/auth.service';
 @Component({
   selector: 'app-nav',
   templateUrl: './nav.component.html',
-  styleUrl: './nav.component.css'
+  styleUrl: './nav.component.scss'
 })
 export class NavComponent {
   isActive = false;
@@ -14,17 +14,14 @@ export class NavComponent {
     this.items = [
       {
         label: 'Home',
-        icon: 'pi pi-clipboard',
         routerLink: ['/dashboard'],
       },
       {
         label: 'Profile',
-        icon: 'pi pi-box',
         routerLink: ['/profile'],
       },
       {
         label: 'Logout',
-        icon: 'pi pi-logout',
         command: () => authService.logout()
       }
     ];

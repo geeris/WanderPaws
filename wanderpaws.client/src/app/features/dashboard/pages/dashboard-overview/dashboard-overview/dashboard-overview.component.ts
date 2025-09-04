@@ -4,7 +4,7 @@ import { NotificationService } from '../../../../../core/services/notification.s
 @Component({
   selector: 'app-dashboard-overview',
   templateUrl: './dashboard-overview.component.html',
-  styleUrl: './dashboard-overview.component.css'
+  styleUrl: './dashboard-overview.component.scss'
 })
 export class DashboardOverviewComponent {
   lostOrFound: string = ''; // remove later

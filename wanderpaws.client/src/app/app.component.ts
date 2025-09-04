@@ -1,6 +1,4 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, inject, OnInit } from '@angular/core';
-import { UserInterface } from './interfaces/user.interface';
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from './features/auth/services/auth.service';
 
 interface WeatherForecast {
@@ -13,7 +11,7 @@ interface WeatherForecast {
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
   public forecasts: WeatherForecast[] = [];

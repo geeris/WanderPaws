@@ -1,0 +1,108 @@
+/* --------------------
+   Global Menubar Styles
+-------------------- */
+
+::ng-deep .p-menubar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-radius: 0;
+  border: none;
+}
+
+::ng-deep .p-menubar-start {
+  justify-self: start;
+}
+
+::ng-deep .p-menubar-root-list {
+  justify-self: center;
+  @extend .menu-font-size-18;
+}
+
+::ng-deep .p-menubar-end {
+  justify-self: end;
+}
+
+.menu-font-size-18 {
+  font-size: 18px;
+}
+
+::ng-deep .p-menubar .p-menubar-root-list > .p-menuitem:not(.p-highlight):not(.p-disabled) > .p-menuitem-content:hover,
+::ng-deep .p-menubar .p-menubar-root-list > .p-menuitem:not(.p-highlight):not(.p-disabled) > .p-menuitem-content:hover * {
+  color: #ccc !important;
+  background: none;
+}
+
+.report-pet {
+  background-color: var(--primary-color);
+}
+
+::ng-deep .p-icon {
+  width: 25px;
+  height: 25px;
+}
+
+/* --------------------
+   Menu Items
+-------------------- */
+
+::ng-deep .p-menu {
+  border: none !important;
+  border-radius: 0 !important;
+  height: 100% !important;
+}
+
+::ng-deep .p-menu .p-menuitem > .p-menuitem-content {
+  border-radius: 0 !important;
+  transition: none !important;
+}
+
+/* --------------------
+   Responsive - Mobile
+-------------------- */
+@media screen and (max-width: 960px) {
+  ::ng-deep .p-menubar .p-menubar-root-list {
+    box-shadow: none;
+    border: none;
+    border-bottom: 4px solid red;
+
+    li .p-menuitem-link {
+      border-bottom: 1px solid #ccc;
+      padding: 8px 15px;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+
+    li:last-child .p-menuitem-link {
+      border-bottom: none;
+    }
+  }
+
+  ::ng-deep .p-menubar.p-menubar-mobile-active .p-menubar-root-list {
+    padding: 0;
+
+    &:hover {
+      background-color: none;
+    }
+  }
+
+  ::ng-deep .p-menubar .p-menubar-button {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    &:focus {
+      outline: none;
+      outline-offset: 0;
+    }
+  }
+}
+
+/* --------------------
+   Utility / Other
+-------------------- */
+
+.p-menubar .p-menubar-root-list > .p-menuitem > .p-menuitem-content .p-menuitem-link {
+  /* Placeholder za eventualne dodatne stilove linkova */
+}

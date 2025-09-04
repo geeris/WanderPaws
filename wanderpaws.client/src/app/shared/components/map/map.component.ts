@@ -4,7 +4,7 @@ import * as L from 'leaflet';
 @Component({
   selector: 'app-map',
   templateUrl: './map.component.html',
-  styleUrl: './map.component.css'
+  styleUrl: './map.component.scss'
 })
 export class MapComponent implements OnInit {
 
