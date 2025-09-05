@@ -11,6 +11,10 @@ import { DashboardComponent } from './features/dashboard/components/dashboard/da
 import { UserProfileModule } from './features/userProfile/user-profile.module';
 import { DashboardModule } from './features/dashboard/dashboard.module';
 import { SharedModule } from './shared/shared.module';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { providePrimeNG } from 'primeng/config';
+import Lara from '@primeuix/themes/lara';
+import { ButtonModule } from 'primeng/button';
 
 @NgModule({
   declarations: [
@@ -26,9 +30,19 @@ import { SharedModule } from './shared/shared.module';
     AuthModule,
     UserProfileModule,
     DashboardModule,
-    SharedModule
+    SharedModule,
+    ButtonModule
   ],
-  providers: [],
+  providers: [
+    provideAnimationsAsync(),
+    providePrimeNG({
+      theme: {
+        preset: Lara,
+        options: {
+          darkModeSelector: false || 'none'
+        },
+      }
+    })],
   bootstrap: [AppComponent],
 })
 export class AppModule { }

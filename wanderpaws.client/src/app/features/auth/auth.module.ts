@@ -9,11 +9,11 @@ import { InputTextModule } from 'primeng/inputtext';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { RegisterFormComponent } from './components/register-form/register-form.component';
 import { LoginFormComponent } from './components/login-form/login-form.component';
-import { InputGroupModule } from 'primeng/inputgroup';
-import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
 import { RegisterPageComponent } from './pages/register-page/register-page.component';
 import { SharedModule } from "../../shared/shared.module";
+import { IconFieldModule } from 'primeng/iconfield';
+import { InputIconModule } from 'primeng/inputicon';
 
 @NgModule({
   declarations: [RegisterFormComponent, LoginFormComponent, LoginPageComponent, RegisterPageComponent],
@@ -25,8 +25,8 @@ import { SharedModule } from "../../shared/shared.module";
     CheckboxModule,
     InputTextModule,
     FloatLabelModule,
-    InputGroupModule, InputGroupAddonModule,
-    SharedModule
+    SharedModule,
+    IconFieldModule, InputIconModule
 ]
 })
 export class AuthModule { }

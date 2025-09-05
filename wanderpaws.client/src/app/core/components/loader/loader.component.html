@@ -1,18 +1,9 @@
-<p>loader works!</p>
-
 @if(loading$ | async) {
-
 <div class="spinner-container">
   @if(customLoadingIndicator) {
-
-  <ng-container 
-    *ngTemplateOutlet="customLoadingIndicator" />
-
+  <ng-container *ngTemplateOutlet="customLoadingIndicator" />
   } @else {
-
- <p-progressSpinner ariaLabel="loading" />
-
+  <p-progressSpinner ariaLabel="loading" />
   }
 </div>
-
 }

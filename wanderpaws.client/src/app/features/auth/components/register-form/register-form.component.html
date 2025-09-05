@@ -1,55 +1,52 @@
 <form (ngSubmit)="register()">
     <!-- E-mail Field -->
     <div class="field">
-        <p-inputGroup class="w-full">
-            <p-inputGroupAddon>
-                <i class="pi pi-at"></i>
-            </p-inputGroupAddon>
+        <p-iconfield class="mb-3">
             <input pInputText placeholder="E-mail" id="email" name="email" [(ngModel)]="user.email"
-                aria-describedby="email-help" required
-                class="w-full p-2 border-1 border-solid surface-border border-round" />
-        </p-inputGroup>
+                aria-describedby="email-help" required class="w-full" />
+            <p-inputicon class="pi pi-envelope" />
+        </p-iconfield>
     </div>
 
     <!-- Full Name Field -->
     <div class="field">
-        <p-inputGroup class="w-full">
-            <p-inputGroupAddon>
-                <i class="pi pi-user"></i>
-            </p-inputGroupAddon>
+        <p-iconfield class="mb-3">
             <input pInputText placeholder="Full Name" id="fullName" name="fullName" [(ngModel)]="user.fullName"
-                aria-describedby="fullName-help" required
-                class="w-full p-2 border-1 border-solid surface-border border-round" />
-        </p-inputGroup>
+                aria-describedby="fullName-help" required class="w-full" />
+            <p-inputicon class="pi pi-user" />
+        </p-iconfield>
     </div>
 
     <!-- Phone Number Field -->
     <div class="field">
-        <p-inputGroup class="w-full">
-            <p-inputGroupAddon>
-                <i class="pi pi-phone"></i>
-            </p-inputGroupAddon>
+        <p-iconfield class="mb-3">
             <input pInputText placeholder="Phone Number" id="phoneNumber" name="phoneNumber"
-                [(ngModel)]="user.phoneNumber" aria-describedby="phoneNumber" required
-                class="w-full p-2 border-1 border-solid surface-border border-round" />
-        </p-inputGroup>
+                [(ngModel)]="user.phoneNumber" aria-describedby="phoneNumber" required class="w-full" />
+            <p-inputicon class="pi pi-phone" />
+        </p-iconfield>
     </div>
 
     <!-- Password and Confirm Password Fields -->
     <div class="field">
-        <p-inputGroup class="w-full">
-            <p-inputGroupAddon>
-                <i class="pi pi-lock"></i>
-            </p-inputGroupAddon>
+        <p-iconfield class="mb-3">
             <input pInputText placeholder="Password" type="password" id="password" name="password"
-                [(ngModel)]="user.password" aria-describedby="password" required />
+                [(ngModel)]="user.password" aria-describedby="password" required class="w-full" />
+            <p-inputicon class="pi pi-lock" />
+        </p-iconfield>
+
+        <p-iconfield class="mb-3">
             <input pInputText placeholder="Confirm Password" type="password" id="confirmPassword" name="confirmPassword"
-                [(ngModel)]="user.confirmPassword" aria-describedby="confirmPassword-help" required />
-        </p-inputGroup>
+                [(ngModel)]="user.confirmPassword" aria-describedby="confirmPassword-help" required class="w-full" />
+            <p-inputicon class="pi pi-lock" />
+        </p-iconfield>
     </div>
 
     <app-map></app-map>
-    
+
+    <div class="mb-3">
+        <span class="line-height-3">Already have an account?</span>
+        <a routerLink="/auth/login" class="ml-2 cursor-pointer">Login</a>
+    </div>
     <!-- Register Button -->
-    <button pButton pRipple label="Register" type="submit" class="w-full p-2 mb-3 primaryButtonColor"></button>
+    <button pButton pRipple label="Register" type="submit" class="border-round-3xl px-3 py-2 uppercase"></button>
 </form>
