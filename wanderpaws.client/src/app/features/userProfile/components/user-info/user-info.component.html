@@ -1,0 +1,52 @@
+<p>user-info works!</p>
+
+<div>
+  <div class="flex justify-content-between">
+  <h2> Basic Information </h2>
+  <img src="/" alt="Profile Picture" />
+</div>
+
+  <form [formGroup]="userForm" (ngSubmit)="updateProfile()">
+    <!-- E-mail Field -->
+    <div class="field">
+      <p-inputGroup class="w-full">
+        <p-inputGroupAddon>
+          <i class="pi pi-at"></i>
+        </p-inputGroupAddon>
+        <input pInputText placeholder="E-mail" id="email" name="email" [disabled]="true" formControlName="email" aria-describedby="email-help" required
+          class="w-full p-2 border-1 border-solid surface-border border-round" />
+      </p-inputGroup>
+    </div>
+
+    <!-- Full Name Field -->
+    <div class="field">
+      <p-inputGroup class="w-full">
+        <p-inputGroupAddon>
+          <i class="pi pi-user"></i>
+        </p-inputGroupAddon>
+        <input pInputText placeholder="Full Name" id="fullName" name="fullName" formControlName="fullName" aria-describedby="fullName-help"
+          required class="w-full p-2 border-1 border-solid surface-border border-round" />
+      </p-inputGroup>
+    </div>
+
+    <!-- Phone Number Field -->
+    <div class="field">
+      <p-inputGroup class="w-full">
+        <p-inputGroupAddon>
+          <i class="pi pi-phone"></i>
+        </p-inputGroupAddon>
+        <input pInputText placeholder="Phone Number" id="phoneNumber" name="phoneNumber" formControlName="phoneNumber" aria-describedby="phoneNumber"
+          required class="w-full p-2 border-1 border-solid surface-border border-round" />
+      </p-inputGroup>
+    </div>
+
+    <!-- <app-map></app-map> -->
+
+    <!-- Register Button -->
+     <div class="flex justify-content-end gap-2">
+      <button pButton pRipple label="Cancel" type="button" (click)="resetForm()" class="p-2" severity="secondary" [raised]="true"></button>
+      <button pButton pRipple label="Update Profile" type="submit" [disabled]="true" class="p-2" [raised]="true"></button>
+     </div>
+    
+  </form>
+</div>
