@@ -1,0 +1,20 @@
+<div class="pet-profiles-container flex gap-3 align-items-center">
+    <!-- Lista postojećih ljubimaca -->
+    <div *ngFor="let pet of pets" class="pet-item flex align-items-center flex-column cursor-pointer"
+        (click)="selectPet(pet)">
+        <div class="pet-avatar">
+            <img [src]="pet.image" [alt]="pet.name" />
+        </div>
+        <span class="pet-name">{{ pet.name }}</span>
+    </div>
+
+    <!-- Dugme za dodavanje novog ljubimca (uvek vidljivo ako već postoje ljubimci) -->
+    <div class="pet-item flex align-items-center flex-column cursor-pointer" (click)="addNewPet()">
+        <div class="pet-avatar add-pet">
+            <span class="plus-icon">+</span>
+        </div>
+        <span class="pet-name">Add</span>
+    </div>
+</div>
+
+

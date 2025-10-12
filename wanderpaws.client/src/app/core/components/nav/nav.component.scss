@@ -3,24 +3,26 @@
 -------------------- */
 
 ::ng-deep .p-menubar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between; // logo levo, meni centar, dugme desno
   border-radius: 0;
   border: none;
+  width: 100%;
 }
 
 ::ng-deep .p-menubar-start {
-  justify-self: start;
+  flex: 0 0 auto; // logo zauzima samo svoj prostor
 }
 
 ::ng-deep .p-menubar-root-list {
-  justify-self: center;
-  @extend .menu-font-size-18;
+  flex: 1 1 auto; // meni zauzima sav raspoloživi prostor
+  display: flex;
+  justify-content: center; // stavke centrirane unutar ovog prostora
 }
 
 ::ng-deep .p-menubar-end {
-  justify-self: end;
+  flex: 0 0 auto; // dugme zauzima samo svoj prostor
 }
 
 .menu-font-size-18 {

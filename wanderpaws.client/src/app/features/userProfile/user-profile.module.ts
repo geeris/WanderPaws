@@ -16,32 +16,54 @@ import { InputTextModule } from 'primeng/inputtext';
 import { DropdownModule } from 'primeng/dropdown';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
+import { UserInfoComponent } from './components/user-info/user-info.component';
+import { MyPetsComponent } from './components/my-pets/my-pets.component';
+import { MyPostsComponent } from './components/my-posts/my-posts.component';
+import { IconField } from 'primeng/iconfield';
+import { InputIcon } from 'primeng/inputicon';
+import { SelectButtonModule } from 'primeng/selectbutton';
+import { RadioButtonModule } from 'primeng/radiobutton';
+import { TextareaModule } from 'primeng/textarea';
+import { FileUploadModule } from 'primeng/fileupload';
+import { SelectModule } from 'primeng/select';
+import { PaginatorModule } from 'primeng/paginator';
+import { DataViewModule } from 'primeng/dataview';
 
 
 @NgModule({
   declarations: [
-    UserProfileComponent
+    UserProfileComponent,
+    UserInfoComponent,
+    MyPetsComponent,
+    MyPostsComponent
   ],
   imports: [
-     UserProfileRoutingModule,
-        CommonModule,
-        MessageModule,
-        NgIf,
-        BadgeModule,
-        TieredMenuModule,
-        TagModule,
-        ToolbarModule,
-        TabViewModule,
-    
-        
-        FormsModule, ReactiveFormsModule,
-        ButtonModule,
-        DialogModule,
-        InputTextModule,
-        DropdownModule,
-         InputGroupModule, InputGroupAddonModule,
-        // IconField,
-        // InputIcon
+    UserProfileRoutingModule,
+    CommonModule,
+    MessageModule,
+    NgIf,
+    BadgeModule,
+    TieredMenuModule,
+    TagModule,
+    ToolbarModule,
+    TabViewModule,
+    IconField,
+    InputIcon,
+    SelectButtonModule,
+    RadioButtonModule,
+    TextareaModule,
+    FileUploadModule,
+    SelectModule,
+    DataViewModule,
+PaginatorModule,
+    FormsModule, ReactiveFormsModule,
+    ButtonModule,
+    DialogModule,
+    InputTextModule,
+    DropdownModule,
+    InputGroupModule, InputGroupAddonModule,
+    // IconField,
+    // InputIcon
   ]
 })
 export class UserProfileModule { }
