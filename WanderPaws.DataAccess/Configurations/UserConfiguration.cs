@@ -1,9 +1,10 @@
-﻿using WanderPaws.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using WanderPaws.Domain.Entities;
 
 namespace WanderPaws.DataAccess.Configurations
 {
-    internal class UserConfiguration : BaseEntityConfiguration<User>
+    public class UserConfiguration : BaseActiveEntityConfiguration<User>
     {
         public override void ConfigureRules(EntityTypeBuilder<User> builder)
         {
@@ -12,6 +13,8 @@ namespace WanderPaws.DataAccess.Configurations
             builder.Property(x => x.Password).IsRequired();
             builder.Property(x => x.FullName).IsRequired().HasMaxLength(255);
             builder.Property(x => x.PhoneNumber).IsRequired();
+
+            builder.HasMany(u => u.Pets).WithOne(p => p.Owner).HasForeignKey(p => p.OwnerId).OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

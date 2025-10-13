@@ -22,24 +22,56 @@ namespace WanderPaws.DataAccess
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //modelBuilder.Entity<Role>().HasData(new List<Role>
-            //{
-            //    new Role { Id = 1, Value = "Admin" },
-            //    new Role { Id = 2, Value = "User"}
-            //});
-
-            //modelBuilder.Entity<TagPost>().HasKey(x => new { x.TagId, x.PostId });
-            //modelBuilder.Entity<CategoryPost>().HasKey(x => new { x.CategoryId, x.PostId });
-            //modelBuilder.Entity<ExceptionLog>().HasKey(x => x.Guid);
-            //modelBuilder.Entity<UserUseCase>().HasKey(x => new { x.UserId, x.UseCaseId });
-
-            //modelBuilder.Entity<User>().HasData(new List<User>{
-            //    new User { Id = 1, Name = "Mark", Username = "mark86", Email = "mark@gmail.com", Password = BCrypt.Net.BCrypt.HashPassword("Sifra1!"), RoleId = 2 },
-            //    new User { Id = 2, Name = "Elenore", Username = "elenore86", Email = "elenore@gmail.com", Password = BCrypt.Net.BCrypt.HashPassword("Sifra1!"), RoleId = 2 },
-            //    new User { Id = 3, Name = "Admin", Username = "admin", Email = "admin@gmail.com", Password = BCrypt.Net.BCrypt.HashPassword("Sifra1!"), RoleId = 1 }
-            //});
-
             modelBuilder.ApplyConfigurationsFromAssembly(this.GetType().Assembly);
+
+            modelBuilder.Entity<PetType>().HasData(
+                new() { Id = 1, Name = "Dog" },
+                new() { Id = 2, Name = "Cat" },
+                new() { Id = 3, Name = "Bird" }
+            );
+
+            modelBuilder.Entity<Breed>().HasData(
+                // Dogs
+                new() { Id = 1, Name = "Labrador Retriever", PetTypeId = 1 },
+                new() { Id = 2, Name = "German Shepherd", PetTypeId = 1 },
+                new() { Id = 3, Name = "Golden Retriever", PetTypeId = 1 },
+                new() { Id = 6, Name = "Mixed Breed", PetTypeId = 1 },
+                new() { Id = 7, Name = "Unknown", PetTypeId = 1 },
+
+                // Cats
+                new() { Id = 8, Name = "Domestic Shorthair", PetTypeId = 2 },
+                new() { Id = 9, Name = "Persian", PetTypeId = 2 },
+                new() { Id = 10, Name = "Siamese", PetTypeId = 2 },
+                new() { Id = 11, Name = "Maine Coon", PetTypeId = 2 },
+                new() { Id = 13, Name = "Mixed Breed", PetTypeId = 2 },
+                new() { Id = 14, Name = "Unknown", PetTypeId = 2 },
+
+                // Birds
+                new() { Id = 15, Name = "Budgerigar (Parakeet)", PetTypeId = 3 },
+                new() { Id = 16, Name = "Canary", PetTypeId = 3 },
+                new() { Id = 19, Name = "Parrot", PetTypeId = 3 },
+                new() { Id = 20, Name = "Unknown", PetTypeId = 3 }
+            );
+
+            modelBuilder.Entity<PetGender>().HasData(
+               new() { Id = 1, Name = "Male" },
+               new() { Id = 2, Name = "Female" },
+               new() { Id = 3, Name = "Unknown" }
+           );
+
+            modelBuilder.Entity<PetAge>().HasData(
+               new() { Id = 1, Name = "Puppy" },
+               new() { Id = 2, Name = "Young" },
+               new() { Id = 3, Name = "Adult" },
+               new() { Id = 4, Name = "Senior" }
+           );
+
+            modelBuilder.Entity<PetSize>().HasData(
+                new() { Id = 1, Name = "Small" },
+                new() { Id = 2, Name = "Medium" },
+                new() { Id = 3, Name = "Large" },
+                new() { Id = 4, Name = "Extra Large" }
+            );
         }
 
         public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -68,8 +100,11 @@ namespace WanderPaws.DataAccess
         }
 
         public DbSet<User> Users { get; set; }
-        //public DbSet<Account> Accounts { get; set; }
-        //public DbSet<Category> Categories { get; set; }
-        //public DbSet<Transaction> Transactions { get; set; }
+        public DbSet<Pet> Pets { get; set; }
+        public DbSet<PetType> PetTypes { get; set; }
+        public DbSet<Breed> Breeds { get; set; }
+        public DbSet<PetGender> PetGenders { get; set; }
+        public DbSet<PetAge> PetAges { get; set; }
+        public DbSet<PetSize> PetSizes { get; set; }
     }
 }
