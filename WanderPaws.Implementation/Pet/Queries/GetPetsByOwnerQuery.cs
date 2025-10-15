@@ -13,9 +13,7 @@ namespace WanderPaws.Implementation.Pet.Queries
     {
         public Task<List<PetDto>> Handle(GetPetsByOwnerQuery request, CancellationToken cancellationToken)
         {
-            var pets = petService.GetPetsByOwnerAsync(request.OwnerId, cancellationToken);
-
-            return pets;
+            return petService.GetPetsByOwnerAsync(request.OwnerId, cancellationToken);
         }
     }
 }

@@ -21,9 +21,19 @@ namespace WanderPaws.Implementation.Pet.Commands
     {
         public Task<PetDto> Handle(UpdatePetCommand request, CancellationToken cancellationToken)
         {
-            var updatedPet = petService.UpdatePetAsync(new UpsertPetDto { Id = request.Id, Name = request.Name, PetTypeId = request.PetTypeId, BreedId = request.BreedId, GenderId = request.GenderId, AgeId = request.AgeId, SizeId = request.SizeId, ImageUrl = request.ImageUrl }, cancellationToken);
+            var petToUpdate = new UpsertPetDto
+            {
+                Id = request.Id,
+                Name = request.Name,
+                PetTypeId = request.PetTypeId,
+                BreedId = request.BreedId,
+                GenderId = request.GenderId,
+                AgeId = request.AgeId,
+                SizeId = request.SizeId,
+                ImageUrl = request.ImageUrl
+            };
 
-            return updatedPet;
+            return petService.UpdatePetAsync(petToUpdate, cancellationToken);
         }
     }
 }

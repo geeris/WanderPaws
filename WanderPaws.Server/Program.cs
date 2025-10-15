@@ -1,10 +1,3 @@
-using WanderPaws.Application.Interfaces;
-using WanderPaws.DataAccess;
-using WanderPaws.Implementation;
-using WanderPaws.Implementation.Auth.Queries;
-using WanderPaws.Implementation.Services;
-using WanderPaws.Implementation.Validation;
-using WanderPaws.Server.Core;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -12,6 +5,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
+using WanderPaws.Application.Interfaces;
+using WanderPaws.DataAccess;
+using WanderPaws.Implementation;
+using WanderPaws.Implementation.Auth.Queries;
+using WanderPaws.Implementation.Services;
+using WanderPaws.Implementation.Validation;
+using WanderPaws.Server.Core;
 
 
 //builder.Services.AddAuthentication();
@@ -68,6 +68,8 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<IJwtAuthManager, JwtAuthManager>();
 builder.Services.AddHostedService<JwtRefreshTokenCache>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+builder.Services.AddScoped<IPetService, PetService>();
 builder.Services.AddScoped<IPasswordHasherService, PasswordHasherService>();
 
 builder.Services.AddSwaggerGen(c =>

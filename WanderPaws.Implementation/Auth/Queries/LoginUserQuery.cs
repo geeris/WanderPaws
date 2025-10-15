@@ -23,7 +23,7 @@ namespace WanderPaws.Implementation.Auth.Queries
                 throw new BadRequestException("Incorrect email or password");
             }
 
-            var claims = new[] { new Claim(ClaimTypes.Name, request.Email) };
+            var claims = new[] { new Claim(ClaimTypes.Name, request.Email), new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()) };
             var jwtResult = jwtAuthManager.GenerateTokens(request.Email, claims, DateTime.Now);
 
             return new LoginResult

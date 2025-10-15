@@ -107,7 +107,7 @@ namespace WanderPaws.Server.Controllers
             {
             new Claim(ClaimTypes.Name,request.Email),
             new Claim("OriginalUserName", email)
-        };
+            };
 
             var jwtResult = jwtAuthManager.GenerateTokens(request.Email, claims, DateTime.Now);
             logger.LogInformation("User [{request.Email}] is impersonating [{anotherUserName}] in the system.", email, request.Email);

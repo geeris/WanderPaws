@@ -12,6 +12,7 @@ namespace WanderPaws.Implementation.Services
             var newPet = new Domain.Entities.Pet
             {
                 Name = pet.Name,
+                OwnerId = pet.OwnerId,
                 PetTypeId = pet.PetTypeId,
                 BreedId = pet.BreedId,
                 GenderId = pet.GenderId,
@@ -25,11 +26,6 @@ namespace WanderPaws.Implementation.Services
             await dbContext.SaveChangesAsync(ct);
 
             var newPetEntity = await dbContext.Pets
-                .Include(p => p.PetType)
-                .Include(p => p.Breed)
-                .Include(p => p.Gender)
-                .Include(p => p.Age)
-                .Include(p => p.Size)
                 .Where(p => p.Id == newPet.Id)
                 .Select(p => new PetDto
                 {
@@ -50,7 +46,8 @@ namespace WanderPaws.Implementation.Services
 
         public async Task<bool> DeactivatePetAsync(int petId, CancellationToken ct)
         {
-            var pet = await dbContext.Pets.SingleAsync(p => p.Id == petId, ct);
+            var pet = await dbContext.Pets
+                .SingleAsync(p => p.Id == petId, ct);
 
             pet.IsActive = false;
 
@@ -62,16 +59,13 @@ namespace WanderPaws.Implementation.Services
         public async Task<PetDto> GetPetByIdAsync(int petId, CancellationToken ct)
         {
             var pet = await dbContext.Pets
-                .Include(p => p.PetType)
-                .Include(p => p.Breed)
-                .Include(p => p.Gender)
-                .Include(p => p.Age)
-                .Include(p => p.Size)
                 .Where(p => p.Id == petId)
                 .Select(p => new PetDto
                 {
                     Id = p.Id,
                     Name = p.Name,
+                    OwnerId = p.OwnerId,
+                    OwnerName = p.Owner.FullName,
                     PetType = p.PetType.Name,
                     Breed = p.Breed.Name,
                     Gender = p.Gender.Name,
@@ -88,11 +82,6 @@ namespace WanderPaws.Implementation.Services
         public async Task<List<PetDto>> GetPetsByOwnerAsync(int ownerId, CancellationToken ct)
         {
             var pets = await dbContext.Pets
-                .Include(p => p.PetType)
-                .ThenInclude(p => p.Breeds)
-                .Include(p => p.Gender)
-                .Include(p => p.Age)
-                .Include(p => p.Size)
                 .Where(p => p.OwnerId == ownerId)
                 .Select(p => new PetDto
                 {
@@ -114,11 +103,6 @@ namespace WanderPaws.Implementation.Services
         public async Task<PetDto> UpdatePetAsync(UpsertPetDto pet, CancellationToken ct)
         {
             var petToUpdate = await dbContext.Pets
-                .Include(p => p.PetType)
-                .Include(p => p.Breed)
-                .Include(p => p.Gender)
-                .Include(p => p.Age)
-                .Include(p => p.Size)
                 .Where(p => p.Id == pet.Id)
                 .SingleAsync(ct);
 

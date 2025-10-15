@@ -16,13 +16,23 @@ namespace WanderPaws.Implementation.Pet.Commands
         public string ImageUrl { get; set; }
     }
 
-    public class CreatePetCommandHandler(IPetService petService) : IRequestHandler<CreatePetCommand, PetDto>
+    public class CreatePetCommandHandler(IPetService petService, ICurrentUserService currentUserService) : IRequestHandler<CreatePetCommand, PetDto>
     {
         public Task<PetDto> Handle(CreatePetCommand request, CancellationToken cancellationToken)
         {
-            var newPet = petService.CreatePetAsync(new UpsertPetDto { Name = request.Name, PetTypeId = request.PetTypeId, BreedId = request.BreedId, GenderId = request.GenderId, AgeId = request.AgeId, SizeId = request.SizeId, ImageUrl = request.ImageUrl }, cancellationToken);
+            var petToCreate = new UpsertPetDto
+            {
+                Name = request.Name,
+                OwnerId = currentUserService.UserId,
+                PetTypeId = request.PetTypeId,
+                BreedId = request.BreedId,
+                GenderId = request.GenderId,
+                AgeId = request.AgeId,
+                SizeId = request.SizeId,
+                ImageUrl = request.ImageUrl
+            };
 
-            return newPet;
+            return petService.CreatePetAsync(petToCreate, cancellationToken);
         }
     }
 }
