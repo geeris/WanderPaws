@@ -28,7 +28,8 @@ import { FileUploadModule } from 'primeng/fileupload';
 import { SelectModule } from 'primeng/select';
 import { PaginatorModule } from 'primeng/paginator';
 import { DataViewModule } from 'primeng/dataview';
-
+import { PetService } from './services/pet.service';
+import { CardModule } from 'primeng/card';
 
 @NgModule({
   declarations: [
@@ -62,6 +63,9 @@ PaginatorModule,
     InputTextModule,
     DropdownModule,
     InputGroupModule, InputGroupAddonModule,
+
+    
+    CardModule,
     // IconField,
     // InputIcon
   ]

@@ -47,3 +47,56 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+
+
+:host ::ng-deep {
+  .pet-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .pet-header {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .pet-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .camera-btn {
+    position: absolute !important;
+    top: 16px;
+    right: 16px;
+    background-color: yellow;
+  }
+
+  .info-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  .pet-icon {
+    background: #e3f2fd;
+    color: #1976d2;
+  }
+
+  .info-value {
+    color: #666;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+  }
+}

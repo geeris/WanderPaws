@@ -95,6 +95,7 @@ namespace WanderPaws.Implementation.Services
                     ImageUrl = p.ImageUrl,
                     QrCodeId = p.QrCodeId
                 })
+                .OrderBy(p => p.Name)
                 .ToListAsync(ct);
 
             return pets;
@@ -103,6 +104,11 @@ namespace WanderPaws.Implementation.Services
         public async Task<PetDto> UpdatePetAsync(UpsertPetDto pet, CancellationToken ct)
         {
             var petToUpdate = await dbContext.Pets
+                .Include(p => p.PetType)
+                .Include(p => p.Breed)
+                .Include(p => p.Gender)
+                .Include(p => p.Age)
+                .Include(p => p.Size)
                 .Where(p => p.Id == pet.Id)
                 .SingleAsync(ct);
 
@@ -111,7 +117,7 @@ namespace WanderPaws.Implementation.Services
             petToUpdate.BreedId = pet.BreedId;
             petToUpdate.GenderId = pet.GenderId;
             petToUpdate.AgeId = pet.AgeId;
-            petToUpdate.SizeId = pet.SizeId;
+            petToUpdate.SizeId = pet.SizeId;//
             petToUpdate.ImageUrl = pet.ImageUrl;
 
             await dbContext.SaveChangesAsync(ct);

@@ -7,7 +7,6 @@ namespace WanderPaws.Implementation.Pet.Commands
     public class CreatePetCommand : IRequest<PetDto>
     {
         public string Name { get; set; }
-        public int OwnerId { get; set; }
         public int PetTypeId { get; set; }
         public int BreedId { get; set; }
         public int GenderId { get; set; }
