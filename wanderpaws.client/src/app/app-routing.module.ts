@@ -23,6 +23,10 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
+    path: 'pets',
+    loadChildren: () => import('./features/pet/pet.module').then(m => m.PetModule),
+  },
+  {
     path: '**',
     redirectTo: 'auth'
   }, // Redirect unknown routes to 'auth'
@@ -37,14 +41,3 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class AppRoutingModule { }
-
-
-
-
-// { path: '', component: LoginFormComponent }, // change this to 'login' later
-//   { path: 'register', component: RegisterFormComponent },
-//   { path: 'account',
-//     loadChildren: () => import('./features/auth/auth.module').then(m => m.AuthModule) // lazy loading module // we will only load this code when we run this patch
-//    },
-//   // { path: 'app', component: HomeComponent, canMatch: [authGuard] },
-//   { path: '**', redirectTo: '' },

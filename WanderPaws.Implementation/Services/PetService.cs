@@ -125,7 +125,7 @@ namespace WanderPaws.Implementation.Services
                     Age = p.Age.Name,
                     Size = p.Size.Name,
                     ImageUrl = p.ImageUrl,
-                    QrCodeBase64 = qrCodeService.GenerateQrCodeBase64(p.QrCodeId)
+                    QrCodeBase64 = qrCodeService.GenerateQrCodeBase64($"https://127.0.0.1:4200/pets/{p.QrCodeId}")
                 })
                 .OrderBy(p => p.Name)
                 .ToList();

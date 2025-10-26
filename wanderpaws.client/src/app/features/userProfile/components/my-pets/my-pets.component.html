@@ -1,5 +1,4 @@
 <div class="pet-profiles-container flex gap-3 align-items-center">
-    <!-- Lista postojećih ljubimaca -->
     <div *ngFor="let pet of pets" class="pet-item flex align-items-center flex-column cursor-pointer"
         (click)="setActivePet(pet)">
         <div class="pet-avatar">
@@ -13,7 +12,6 @@
         <span class="pet-name">{{ pet.name }}</span>
     </div>
 
-    <!-- Dugme za dodavanje novog ljubimca (uvek vidljivo ako već postoje ljubimci) -->
     <div class="pet-item flex align-items-center flex-column cursor-pointer" (click)="addNewPet()">
         <div class="pet-avatar add-pet">
             <span class="plus-icon">+</span>
@@ -23,148 +21,145 @@
 </div>
 
 @if(activePet){
-<div class="grid">
-    <div class="p-4 pet-card col-12 lg:col-6">
-        <!-- <div class="pet-card mx-auto"> -->
-        <!-- Header with Pet Photo -->
-        <div class="pet-header">
-            <img src="..." alt="Pet Photo" />
-            <p-button icon="pi pi-camera" styleClass="p-button-rounded p-button-text camera-btn">
-            </p-button>
-        </div>
+<div class="grid pet-card p-4 mt-2">
+    <!-- <div class="pet-card mx-auto"> -->
+    <!-- Header with Pet Photo -->
+    <div class="pet-header p-3 col-6">
+        <img src="..." alt="Pet Photo" class="border-solid border-primary-500" />
+        <p-button icon="pi pi-camera" styleClass="p-button-rounded p-button-text camera-btn">
+        </p-button>
+    </div>
 
+    <!-- pet-detail.component.html -->
+    <div class="p-3 text-right col-6">
+        <img [src]="activePet.qrCodeBase64 | qrCodeUrl" alt="QR Code" class="pet-qr-code border-round-lg p-2">
+
+        <div class="qr-actions">
+            <button class="qr-code-download-button" pButton (click)="downloadQrCode()"> Download pet profile QR
+                code</button>
+        </div>
+    </div>
+
+    <div class="col-12">
         <!-- Info Section -->
-        <div class="p-4">
-            <!-- Header -->
-            <div class="flex justify-content-between align-items-center mb-4">
-                <h2 class="section-title m-0">Basic Info</h2>
+        <!-- Header -->
+        <div class="flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title m-0">Basic Info</h2>
 
-                <!-- View Mode: Edit Button -->
-                <p-button *ngIf="!isEditMode" label="Edit" styleClass="p-button-text p-button-sm"
-                    (onClick)="toggleEditMode()">
+            <!-- View Mode: Edit Button -->
+            <p-button *ngIf="!isEditMode" label="Edit" styleClass="p-button-text p-button-sm"
+                (onClick)="toggleEditMode()">
+            </p-button>
+
+            <!-- Edit Mode: Save & Cancel Buttons -->
+            <div *ngIf="isEditMode" class="flex gap-2">
+                <p-button icon="pi pi-check" label="Save" styleClass="p-button-success p-button-sm"
+                    (onClick)="saveChanges()">
                 </p-button>
-
-                <!-- Edit Mode: Save & Cancel Buttons -->
-                <div *ngIf="isEditMode" class="flex gap-2">
-                    <p-button icon="pi pi-check" label="Save" styleClass="p-button-success p-button-sm"
-                        (onClick)="saveChanges()">
-                    </p-button>
-                    <p-button icon="pi pi-times" label="Cancel" styleClass="p-button-secondary p-button-sm"
-                        (onClick)="cancelEdit()">
-                    </p-button>
-                </div>
-            </div>
-
-            <!-- Info Grid -->
-            <div class="grid">
-                <!-- pet-detail.component.html -->
-                <div class="qr-section">
-                    <h2>QR Code</h2>
-
-                    <img [src]="activePet.qrCodeBase64 | qrCodeUrl" alt="QR Code"
-                        class="pet-qr-code border-round-lg p-2">
-
-                    <div class="qr-actions">
-                        <button pButton (click)="downloadQrCode()"> Download</button>
-                    </div>
-                </div>
-                <!-- Name -->
-                <div class="col-6 flex gap-3 mb-3 flex align-items-center">
-                    <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
-                        <i class="pi pi-user"></i>
-                    </div>
-                    <div class="flex flex-column flex-grow-1">
-                        <div class="font-semibold mb-1">Name</div>
-                        <div *ngIf="!isEditMode" class="info-value">
-                            {{ activePet.name }}
-                        </div>
-                        <input *ngIf="isEditMode" pInputText [(ngModel)]="activePet.name" class="w-full" />
-                    </div>
-                </div>
-
-                <!-- Nickname -->
-                <div class="col-6 flex gap-3 mb-3 flex align-items-center">
-                    <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
-                        <i class="pi pi-tag"></i>
-                    </div>
-                    <div class="flex flex-column flex-grow-1">
-                        <div class="font-semibold mb-1">Pet Type</div>
-                        <div *ngIf="!isEditMode" class="info-value">
-                            {{ activePet.petType }}
-                        </div>
-                        <p-dropdown *ngIf="isEditMode" [options]="petTypeOptions" [(ngModel)]="activePet.petType"
-                            styleClass="w-full">
-                        </p-dropdown>
-                    </div>
-                </div>
-
-                <!-- Species -->
-                <div class="col-6 flex gap-3 mb-3 flex align-items-center">
-                    <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
-                        <i class="pi pi-inbox"></i>
-                    </div>
-                    <div class="flex flex-column flex-grow-1">
-                        <div class="font-semibold mb-1">Breed</div>
-                        <div *ngIf="!isEditMode" class="info-value">
-                            {{ activePet.breed }}
-                        </div>
-                        <p-dropdown *ngIf="isEditMode" [options]="breedOptions" [(ngModel)]="activePet.breed"
-                            styleClass="w-full">
-                        </p-dropdown>
-                    </div>
-                </div>
-
-                <!-- Breed -->
-                <div class="col-6 flex gap-3 mb-3 flex align-items-center">
-                    <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
-                        <i class="pi pi-mars"></i>
-                    </div>
-                    <div class="flex flex-column flex-grow-1">
-                        <div class="font-semibold mb-1">Gender</div>
-                        <div *ngIf="!isEditMode" class="info-value">
-                            {{ activePet.gender }}
-                        </div>
-                        <p-dropdown *ngIf="isEditMode" [options]="genderOptions" [(ngModel)]="activePet.gender"
-                            styleClass="w-full">
-                        </p-dropdown>
-                    </div>
-                </div>
-
-                <!-- Sex -->
-                <div class="col-6 flex gap-3 mb-3 flex align-items-center">
-                    <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
-                        <i class="pi pi-mars"></i>
-                    </div>
-                    <div class="flex flex-column flex-grow-1">
-                        <div class="font-semibold mb-1">Age</div>
-                        <div *ngIf="!isEditMode" class="info-value">
-                            {{ activePet.age }}
-                        </div>
-                        <p-dropdown *ngIf="isEditMode" [options]="ageOptions" [(ngModel)]="activePet.age"
-                            styleClass="w-full">
-                        </p-dropdown>
-                    </div>
-                </div>
-
-                <!-- Birthdate -->
-                <div class="col-6 flex gap-3 mb-3 flex align-items-center">
-                    <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
-                        <i class="pi pi-calendar"></i>
-                    </div>
-                    <div class="flex flex-column flex-grow-1">
-                        <div class="font-semibold mb-1">Size</div>
-                        <div *ngIf="!isEditMode" class="info-value">
-                            {{ activePet.size }}
-                        </div>
-                        <p-dropdown *ngIf="isEditMode" [options]="sizeOptions" [(ngModel)]="activePet.size"
-                            styleClass="w-full">
-                        </p-dropdown>
-                    </div>
-                </div>
-
+                <p-button icon="pi pi-times" label="Cancel" styleClass="p-button-secondary p-button-sm"
+                    (onClick)="cancelEdit()">
+                </p-button>
             </div>
         </div>
-        <!-- </div> -->
+
+        <!-- Info Grid -->
+        <div class="grid">
+            <!-- Name -->
+            <div class="col-12 lg:col-4 md:col-6 flex gap-3 mb-3 flex align-items-center">
+                <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="pi pi-user"></i>
+                </div>
+                <div class="flex flex-column flex-grow-1">
+                    <div class="font-semibold mb-1">Name</div>
+                    <div *ngIf="!isEditMode" class="info-value">
+                        {{ activePet.name }}
+                    </div>
+                    <input *ngIf="isEditMode" pInputText [(ngModel)]="activePet.name" class="w-full" />
+                </div>
+            </div>
+
+            <!-- Nickname -->
+            <div class="col-12 lg:col-4 md:col-6 flex gap-3 mb-3 flex align-items-center">
+                <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="pi pi-tag"></i>
+                </div>
+                <div class="flex flex-column flex-grow-1">
+                    <div class="font-semibold mb-1">Pet Type</div>
+                    <div *ngIf="!isEditMode" class="info-value">
+                        {{ activePet.petType }}
+                    </div>
+                    <p-dropdown *ngIf="isEditMode" [options]="petTypeOptions" [(ngModel)]="activePet.petType"
+                        styleClass="w-full">
+                    </p-dropdown>
+                </div>
+            </div>
+
+            <!-- Species -->
+            <div class="col-12 lg:col-4 md:col-6 flex gap-3 mb-3 flex align-items-center">
+                <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="pi pi-inbox"></i>
+                </div>
+                <div class="flex flex-column flex-grow-1">
+                    <div class="font-semibold mb-1">Breed</div>
+                    <div *ngIf="!isEditMode" class="info-value">
+                        {{ activePet.breed }}
+                    </div>
+                    <p-dropdown *ngIf="isEditMode" [options]="breedOptions" [(ngModel)]="activePet.breed"
+                        styleClass="w-full">
+                    </p-dropdown>
+                </div>
+            </div>
+
+            <!-- Breed -->
+            <div class="col-12 lg:col-4 md:col-6 flex gap-3 mb-3 flex align-items-center">
+                <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="pi pi-mars"></i>
+                </div>
+                <div class="flex flex-column flex-grow-1">
+                    <div class="font-semibold mb-1">Gender</div>
+                    <div *ngIf="!isEditMode" class="info-value">
+                        {{ activePet.gender }}
+                    </div>
+                    <p-dropdown *ngIf="isEditMode" [options]="genderOptions" [(ngModel)]="activePet.gender"
+                        styleClass="w-full">
+                    </p-dropdown>
+                </div>
+            </div>
+
+            <!-- Sex -->
+            <div class="col-12 lg:col-4 md:col-6 flex gap-3 mb-3 flex align-items-center">
+                <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="pi pi-mars"></i>
+                </div>
+                <div class="flex flex-column flex-grow-1">
+                    <div class="font-semibold mb-1">Age</div>
+                    <div *ngIf="!isEditMode" class="info-value">
+                        {{ activePet.age }}
+                    </div>
+                    <p-dropdown *ngIf="isEditMode" [options]="ageOptions" [(ngModel)]="activePet.age"
+                        styleClass="w-full">
+                    </p-dropdown>
+                </div>
+            </div>
+
+            <!-- Birthdate -->
+            <div class="col-12 lg:col-4 md:col-6 flex gap-3 mb-3 flex align-items-center">
+                <div class="info-icon pet-icon flex align-items-center justify-content-center flex-shrink-0">
+                    <i class="pi pi-calendar"></i>
+                </div>
+                <div class="flex flex-column flex-grow-1">
+                    <div class="font-semibold mb-1">Size</div>
+                    <div *ngIf="!isEditMode" class="info-value">
+                        {{ activePet.size }}
+                    </div>
+                    <p-dropdown *ngIf="isEditMode" [options]="sizeOptions" [(ngModel)]="activePet.size"
+                        styleClass="w-full">
+                    </p-dropdown>
+                </div>
+            </div>
+
+        </div>
     </div>
 </div>
+
 }
