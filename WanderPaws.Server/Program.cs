@@ -72,6 +72,7 @@ builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<IPetService, PetService>();
 builder.Services.AddScoped<ILookupService, LookupService>();
 builder.Services.AddScoped<IPasswordHasherService, PasswordHasherService>();
+builder.Services.AddScoped<IQrCodeService, QrCodeService>();
 
 builder.Services.AddSwaggerGen(c =>
 {

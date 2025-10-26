@@ -5,10 +5,12 @@ using WanderPaws.DataAccess;
 
 namespace WanderPaws.Implementation.Services
 {
-    public class PetService(WanderPawsContext dbContext) : IPetService
+    public class PetService(WanderPawsContext dbContext, IQrCodeService qrCodeService) : IPetService
     {
         public async Task<PetDto> CreatePetAsync(UpsertPetDto pet, CancellationToken ct)
         { // TO DO: validation for foreign key inputs
+            var qrCodeId = GenerateUniquePetQrCodeId();
+
             var newPet = new Domain.Entities.Pet
             {
                 Name = pet.Name,
@@ -18,6 +20,7 @@ namespace WanderPaws.Implementation.Services
                 GenderId = pet.GenderId,
                 AgeId = pet.AgeId,
                 SizeId = pet.SizeId,
+                QrCodeId = qrCodeId,
                 ImageUrl = pet?.ImageUrl
             };
 
@@ -36,8 +39,7 @@ namespace WanderPaws.Implementation.Services
                     Gender = p.Gender.Name,
                     Age = p.Age.Name,
                     Size = p.Size.Name,
-                    ImageUrl = p.ImageUrl,
-                    QrCodeId = p.QrCodeId
+                    ImageUrl = p.ImageUrl
                 })
             .SingleAsync(ct);
 
@@ -71,8 +73,29 @@ namespace WanderPaws.Implementation.Services
                     Gender = p.Gender.Name,
                     Age = p.Age.Name,
                     Size = p.Size.Name,
-                    ImageUrl = p.ImageUrl,
-                    QrCodeId = p.QrCodeId
+                    ImageUrl = p.ImageUrl
+                })
+                .SingleAsync(ct);
+
+            return pet;
+        }
+
+        public async Task<PetDto> GetPetByQrCodeAsync(string petQrCodeId, CancellationToken ct)
+        {
+            var pet = await dbContext.Pets
+                .Where(p => p.QrCodeId == petQrCodeId)
+                .Select(p => new PetDto
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    OwnerId = p.OwnerId,
+                    OwnerName = p.Owner.FullName,
+                    PetType = p.PetType.Name,
+                    Breed = p.Breed.Name,
+                    Gender = p.Gender.Name,
+                    Age = p.Age.Name,
+                    Size = p.Size.Name,
+                    ImageUrl = p.ImageUrl
                 })
                 .SingleAsync(ct);
 
@@ -82,7 +105,16 @@ namespace WanderPaws.Implementation.Services
         public async Task<List<PetDto>> GetPetsByOwnerAsync(int ownerId, CancellationToken ct)
         {
             var pets = await dbContext.Pets
+                .Include(p => p.PetType)
+                .Include(p => p.Breed)
+                .Include(p => p.Gender)
+                .Include(p => p.Age)
+                .Include(p => p.Size)
                 .Where(p => p.OwnerId == ownerId)
+                .AsNoTracking()
+                .ToListAsync(ct);
+
+            var petss = pets
                 .Select(p => new PetDto
                 {
                     Id = p.Id,
@@ -93,12 +125,12 @@ namespace WanderPaws.Implementation.Services
                     Age = p.Age.Name,
                     Size = p.Size.Name,
                     ImageUrl = p.ImageUrl,
-                    QrCodeId = p.QrCodeId
+                    QrCodeBase64 = qrCodeService.GenerateQrCodeBase64(p.QrCodeId)
                 })
                 .OrderBy(p => p.Name)
-                .ToListAsync(ct);
+                .ToList();
 
-            return pets;
+            return petss;
         }
 
         public async Task<PetDto> UpdatePetAsync(UpsertPetDto pet, CancellationToken ct)
@@ -117,7 +149,7 @@ namespace WanderPaws.Implementation.Services
             petToUpdate.BreedId = pet.BreedId;
             petToUpdate.GenderId = pet.GenderId;
             petToUpdate.AgeId = pet.AgeId;
-            petToUpdate.SizeId = pet.SizeId;//
+            petToUpdate.SizeId = pet.SizeId;
             petToUpdate.ImageUrl = pet.ImageUrl;
 
             await dbContext.SaveChangesAsync(ct);
@@ -131,11 +163,15 @@ namespace WanderPaws.Implementation.Services
                 Gender = petToUpdate.Gender.Name,
                 Age = petToUpdate.Age.Name,
                 Size = petToUpdate.Size.Name,
-                ImageUrl = petToUpdate.ImageUrl,
-                QrCodeId = petToUpdate.QrCodeId,
+                ImageUrl = petToUpdate.ImageUrl
             };
 
             return updatedPet;
+        }
+
+        public static string GenerateUniquePetQrCodeId()
+        {
+            return $"PET-{Guid.NewGuid():N}".ToUpper();
         }
     }
 }

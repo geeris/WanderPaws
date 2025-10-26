@@ -25,6 +25,7 @@ interface PetInfo {
 export class MyPetsComponent {
   petForm: FormGroup;
   pets: PetDto[] = [];
+  activePet?: PetDto;
 
   petTypeOptions: PetType[] = [];
   breedOptions: Breed[] = [];
@@ -172,6 +173,23 @@ export class MyPetsComponent {
     });
   }
 
+  downloadQrCode(): void {
+    if (!this.pets[0].qrCodeBase64) return;
+
+    const link = document.createElement('a');
+    link.href = `data:image/png;base64,${this.pets[0].qrCodeBase64}`;
+    link.download = `${this.pets[0].name}-qrcode.png`;
+    link.click();
+  }
+
+  setActivePet(pet: PetDto): void {
+    if (pet === this.activePet){
+      this.activePet = undefined;
+    }
+    else{
+    this.activePet = pet;
+    }
+  }
 
   addNewPet() {
 

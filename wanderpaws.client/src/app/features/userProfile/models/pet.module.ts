@@ -9,7 +9,7 @@ export interface PetDto{
     age: string,
     size: string,
     imageUrl: string,
-    qrCodeId: string
+    qrCodeBase64: string
 }
 
 export interface CreatePetCommand{

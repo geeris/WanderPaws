@@ -30,13 +30,15 @@ import { PaginatorModule } from 'primeng/paginator';
 import { DataViewModule } from 'primeng/dataview';
 import { PetService } from './services/pet.service';
 import { CardModule } from 'primeng/card';
+import { QrCodeUrlPipe } from '../../shared/pipes/qr-code-url.pipe';
 
 @NgModule({
   declarations: [
     UserProfileComponent,
     UserInfoComponent,
     MyPetsComponent,
-    MyPostsComponent
+    MyPostsComponent,
+    QrCodeUrlPipe
   ],
   imports: [
     UserProfileRoutingModule,

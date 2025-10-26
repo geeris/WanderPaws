@@ -16,6 +16,12 @@ namespace WanderPaws.Server.Controllers
             return await mediator.Send(new GetPetByIdQuery { PetId = petId }, ct);
         }
 
+        [HttpGet("{qrCodeId}")]
+        public async Task<PetDto> GetPetByQrCode(string petQrCodeId, CancellationToken ct)
+        {
+            return await mediator.Send(new GetPetByQrCodeQuery { PetQrCodeId = petQrCodeId }, ct);
+        }
+
         [HttpGet("owner/{ownerId}/pets")]
         public async Task<List<PetDto>> GetPetByOwnerId(int ownerId, CancellationToken ct)
         {
