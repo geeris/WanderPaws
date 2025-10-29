@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WanderPaws.Application.DTOs;
 using WanderPaws.Implementation.Pet.Commands;
@@ -6,6 +7,7 @@ using WanderPaws.Implementation.Pet.Queries;
 
 namespace WanderPaws.Server.Controllers
 {
+    [AllowAnonymous]
     [Route("api/[controller]")]
     [ApiController]
     public class PetController(IMediator mediator) : ControllerBase
@@ -16,7 +18,7 @@ namespace WanderPaws.Server.Controllers
             return await mediator.Send(new GetPetByIdQuery { PetId = petId }, ct);
         }
 
-        [HttpGet("{qrCodeId}")]
+        [HttpGet("qr/{petQrCodeId}")]
         public async Task<PetDto> GetPetByQrCode(string petQrCodeId, CancellationToken ct)
         {
             return await mediator.Send(new GetPetByQrCodeQuery { PetQrCodeId = petQrCodeId }, ct);

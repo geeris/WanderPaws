@@ -54,7 +54,6 @@ namespace WanderPaws.Server.Controllers
         }
 
         [HttpPost("refresh-token")]
-        [Authorize]
         public async Task<ActionResult> RefreshToken([FromBody] RefreshTokenRequest request)
         {
             try

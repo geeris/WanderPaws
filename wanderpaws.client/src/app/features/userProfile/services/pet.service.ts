@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { CreatePetCommand, PetDto, UpdatePetCommand } from '../models/pet.module';
 import { Route } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
     providedIn: 'root'
@@ -15,6 +15,10 @@ export class PetService {
 
     getPetById(petId: number): Observable<PetDto>{
         return this.http.get<PetDto>(`${environment.apiUrl}/api/Pet/${petId}`);
+    }
+
+    getPetByQrCode(petQrCode: string): Observable<PetDto>{
+        return this.http.get<PetDto>(`${environment.apiUrl}/api/Pet/qr/${petQrCode}`)
     }
 
     getPetByOwnerId(ownerId: number): Observable<PetDto[]>{
