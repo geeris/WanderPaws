@@ -1,73 +1,89 @@
-// interceptors/unauthorized.interceptor.ts
 import { Injectable } from '@angular/core';
 import {
     HttpRequest,
     HttpHandler,
     HttpEvent,
     HttpInterceptor,
+    HttpErrorResponse
 } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { AuthService } from '../../features/auth/services/auth.service';
-import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
+import { environment } from '../../../environments/environment';
 
 @Injectable()
 export class UnauthorizedInterceptor implements HttpInterceptor {
-    // List of public endpoints
-    private publicEndpoints = [
+    private readonly publicEndpoints = [
         '/api/pets/qr/',
-        //'/api/auth/login',
-        //'/api/auth/register'
     ];
 
-    constructor(private authService: AuthService, private router: Router) {}
+    private readonly STORAGE_KEYS = {
+        ACCESS_TOKEN: 'access_token',
+        REFRESH_TOKEN: 'refresh_token',
+        LOGOUT_EVENT: 'logout-event'
+    } as const;
+
+    private readonly SKIP_INTERCEPTOR_HEADER = 'skip-interceptor';
+
+    constructor(private router: Router) {}
 
     intercept(
         request: HttpRequest<unknown>,
         next: HttpHandler
     ): Observable<HttpEvent<unknown>> {
         
-        // Check skip-interceptor header
-        if (request.headers.has('skip-interceptor')) {
-            console.log('Interceptor is skipped - header');
-            const clonedRequest = request.clone({
-                headers: request.headers.delete('skip-interceptor')
-            });
-            return next.handle(clonedRequest);
+        if (this.shouldSkipInterceptor(request)) {
+            return next.handle(this.removeSkipHeader(request));
         }
         
-        // ← Check if URL is in public endpoints list ✅
-        const isPublicEndpoint = this.publicEndpoints.some(endpoint => 
-            request.url.includes(endpoint)
-        );
-
-        console.log(isPublicEndpoint)
-        
-        if (isPublicEndpoint) {
-            console.log('Interceptor is skipped - public endpoint:', request.url);
+        if (this.isPublicEndpoint(request.url)) {
             return next.handle(request);
         }
         
-        console.log('Interceptor is active for:', request.url);
-        
         return next.handle(request).pipe(
-            catchError((err) => {
-                if (err.status === 401) {
-                    this.authService.clearLocalStorage();
-                    console.log('Storage is cleaned - redirecting to login');
-                    this.router.navigate(['auth/login'], {
-                        queryParams: { returnUrl: this.router.routerState.snapshot.url },
-                    });
-                }
-
-                if (!environment.production) {
-                    console.error(err);
-                }
-                
-                const error = (err && err.error && err.error.message) || err.statusText;
-                throw Error(error);
-            })
+            catchError((error: HttpErrorResponse) => this.handleError(error))
         );
+    }
+
+    private shouldSkipInterceptor(request: HttpRequest<unknown>): boolean {
+        return request.headers.has(this.SKIP_INTERCEPTOR_HEADER);
+    }
+
+    private removeSkipHeader(request: HttpRequest<unknown>): HttpRequest<unknown> {
+        return request.clone({
+            headers: request.headers.delete(this.SKIP_INTERCEPTOR_HEADER)
+        });
+    }
+
+    private isPublicEndpoint(url: string): boolean {
+        return this.publicEndpoints.some(endpoint => url.includes(endpoint));
+    }
+
+    private handleError(error: HttpErrorResponse): Observable<never> {
+        if (error.status === 401) {
+            this.handleUnauthorized();
+        }
+
+        if (!environment.production) {
+            console.error('HTTP Error:', error);
+        }
+
+        const errorMessage = error.error?.message || error.statusText || 'Unknown error';
+        return throwError(() => new Error(errorMessage));
+    }
+
+    private handleUnauthorized(): void {
+        this.clearLocalStorage();
+        
+        const returnUrl = this.router.routerState.snapshot.url;
+        this.router.navigate(['auth/login'], {
+            queryParams: { returnUrl }
+        });
+    }
+
+    private clearLocalStorage(): void {
+        localStorage.removeItem(this.STORAGE_KEYS.ACCESS_TOKEN);
+        localStorage.removeItem(this.STORAGE_KEYS.REFRESH_TOKEN);
+        localStorage.setItem(this.STORAGE_KEYS.LOGOUT_EVENT, 'logout' + Math.random());
     }
 }

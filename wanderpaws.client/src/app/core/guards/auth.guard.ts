@@ -1,58 +1,40 @@
-// // Protects routes
-// //prevent unauthenticated user from visiting the application pages.
-
-// import { inject } from '@angular/core';
-// import { Router, CanMatchFn, Route, UrlSegment } from '@angular/router';
-// import { AuthService } from '../services/auth.service';
-// import { map } from 'rxjs/operators';
-
-// export const AuthGuard: CanMatchFn = (route: Route, _: UrlSegment[]) => {
-//     const router = inject(Router);
-//     const authService = inject(AuthService);
-
-//     const navigation = router.getCurrentNavigation();
-
-//     const returnUrl = navigation?.extractedUrl.toString() || '/';
-//     return authService.user$.pipe(
-//         map((user) => {
-//             if (user) {
-//                 return true;
-//             } else {
-//                 router.navigate(['login'], {
-//                     queryParams: { returnUrl },
-//                 });
-//                 return false;
-//             }
-//         })
-//     );
-// };
-
-
 import { Injectable } from '@angular/core';
-import { CanActivate, Router } from '@angular/router';
-import { AuthService } from '../../features/auth/services/auth.service';
+import { CanActivate, Router, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { filter, map, take } from 'rxjs/operators';
+import { AuthService } from '../../features/auth/services/auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthGuard implements CanActivate {
-  constructor(private router: Router, private authService: AuthService) {}
+  constructor(
+    private router: Router,
+    private authService: AuthService
+  ) {}
 
-  canActivate(): Observable<boolean> {
-    const navigation = this.router.getCurrentNavigation();
-    const returnUrl = navigation?.extractedUrl.toString() || '/';
+  canActivate(): Observable<boolean | UrlTree> {
+    const returnUrl = this.getCurrentUrl();
 
     return this.authService.user$.pipe(
-      map((user) => {
-        if (user) {
-          return true;
-        } else {
-          this.router.navigate(['auth', 'login'], { queryParams: { returnUrl } });
-          return false;
-        }
-      })
+      filter(user => user !== undefined), // Skip loading state
+      take(1),
+      map(user => this.handleAuthCheck(user, returnUrl))
     );
+  }
+
+  private getCurrentUrl(): string {
+    const navigation = this.router.getCurrentNavigation();
+    return navigation?.extractedUrl.toString() || '/';
+  }
+
+  private handleAuthCheck(user: any, returnUrl: string): boolean | UrlTree {
+    if (user) {
+      return true;
+    }
+
+    return this.router.createUrlTree(['auth', 'login'], {
+      queryParams: { returnUrl }
+    });
   }
 }

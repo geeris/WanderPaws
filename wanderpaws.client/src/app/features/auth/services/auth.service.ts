@@ -1,6 +1,6 @@
 import { Injectable, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, of, Subscription } from 'rxjs';
 import { map, tap, delay, finalize } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
@@ -19,67 +19,42 @@ interface LoginResult {
   providedIn: 'root'
 })
 export class AuthService implements OnDestroy {
-  // allow the access to the signal from different places or change the value
-  // then all places will be automatically rerendered
-  //currentUserSignal = signal<UserInterface | undefined | null>(undefined);
-  // if user is not logged in already - undefined
-  // null - unauthrized
-  // user - loggedIn
-
   private readonly apiUrl = `${environment.apiUrl}/api/auth`;
-  private timer?: Subscription;
-  private _user = new BehaviorSubject<ApplicationUser | null>(null);
-  user$ = this._user.asObservable();
+  private readonly STORAGE_KEYS = {
+    ACCESS_TOKEN: 'access_token',
+    REFRESH_TOKEN: 'refresh_token',
+    LOGIN_EVENT: 'login-event',
+    LOGOUT_EVENT: 'logout-event'
+  } as const;
 
-  private storageEventListener(event: StorageEvent) {
-    if (event.storageArea === localStorage) {
-      if (event.key === 'logout-event') {
-        this.stopTokenTimer();
-        this._user.next(null);
-      }
-      if (event.key === 'login-event') {
-        this.stopTokenTimer();
-        this.http.get<LoginResult>(`${this.apiUrl}/user`).subscribe((x) => {
-          this._user.next({
-            email: x.email,
-            role: x.role,
-            originalEmail: x.originalEmail,
-          });
-        });
-      }
-    }
-  }
+  private timer?: Subscription;
+  private _user = new BehaviorSubject<ApplicationUser | null | undefined>(undefined);
+  user$ = this._user.asObservable();
 
   constructor(private router: Router, private http: HttpClient) {
     window.addEventListener('storage', this.storageEventListener.bind(this));
+    setTimeout(() => this.initializeAuth(), 0);
   }
 
   ngOnDestroy(): void {
     window.removeEventListener('storage', this.storageEventListener.bind(this));
+    this.stopTokenTimer();
   }
 
-  login(email: string, password: string) {
+  login(email: string, password: string): Observable<LoginResult> {
     return this.http
       .post<LoginResult>(`${this.apiUrl}/login`, { email, password })
       .pipe(
-        map((x) => {
-          this._user.next({
-            email: x.email,
-            role: x.role,
-            originalEmail: x.originalEmail,
-          });
-          this.setLocalStorage(x);
+        map((response) => {
+          this.setUser(response);
+          this.setLocalStorage(response);
           this.startTokenTimer();
-          return x;
+          return response;
         })
       );
   }
 
-  registerUser(command: CreateUser): Observable<string> { ///, authToken: string)
-    return this.http.post<string>(`${environment.apiUrl}/api/auth/register`, command);
-  }
-
-  logout() {
+  logout(): void {
     this.http
       .post(`${this.apiUrl}/logout`, {})
       .pipe(
@@ -93,8 +68,13 @@ export class AuthService implements OnDestroy {
       .subscribe();
   }
 
+  registerUser(command: CreateUser): Observable<string> {
+    return this.http.post<string>(`${environment.apiUrl}/api/auth/register`, command);
+  }
+
   refreshToken(): Observable<LoginResult | null> {
-    const refreshToken = localStorage.getItem('refresh_token');
+    const refreshToken = localStorage.getItem(this.STORAGE_KEYS.REFRESH_TOKEN);
+    
     if (!refreshToken) {
       this.clearLocalStorage();
       return of(null);
@@ -103,54 +83,116 @@ export class AuthService implements OnDestroy {
     return this.http
       .post<LoginResult>(`${this.apiUrl}/refresh-token`, { refreshToken })
       .pipe(
-        map((x) => {
-          this._user.next({
-            email: x.email,
-            role: x.role,
-            originalEmail: x.originalEmail,
-          });
-          this.setLocalStorage(x);
+        map((response) => {
+          this.setUser(response);
+          this.setLocalStorage(response);
           this.startTokenTimer();
-          return x;
+          return response;
         })
       );
   }
 
-  setLocalStorage(x: LoginResult) {
-    localStorage.setItem('access_token', x.accessToken);
-    localStorage.setItem('refresh_token', x.refreshToken);
-    localStorage.setItem('login-event', 'login' + Math.random());
+  private initializeAuth(): void {
+    const accessToken = localStorage.getItem(this.STORAGE_KEYS.ACCESS_TOKEN);
+    
+    if (!accessToken || !this.isTokenValid()) {
+      this._user.next(null);
+      return;
+    }
+
+    this.loadUserFromApi();
   }
 
-  clearLocalStorage() {
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('refresh_token');
-    localStorage.setItem('logout-event', 'logout' + Math.random());
+  private loadUserFromApi(): void {
+    this.http.get<LoginResult>(`${this.apiUrl}/user`).subscribe({
+      next: (response) => {
+        this.setUser(response);
+        this.startTokenTimer();
+      },
+      error: () => {
+        this.clearLocalStorage();
+        this._user.next(null);
+      }
+    });
   }
 
-  private getTokenRemainingTime() {
-    const accessToken = localStorage.getItem('access_token');
+  private setUser(loginResult: LoginResult): void {
+    this._user.next({
+      email: loginResult.email,
+      role: loginResult.role,
+      originalEmail: loginResult.originalEmail,
+    });
+  }
+
+  private storageEventListener(event: StorageEvent): void {
+    if (event.storageArea !== localStorage) {
+      return;
+    }
+
+    if (event.key === this.STORAGE_KEYS.LOGOUT_EVENT) {
+      this.handleLogoutEvent();
+    }
+
+    if (event.key === this.STORAGE_KEYS.LOGIN_EVENT) {
+      this.handleLoginEvent();
+    }
+  }
+
+  private handleLogoutEvent(): void {
+    this.stopTokenTimer();
+    this._user.next(null);
+  }
+
+  private handleLoginEvent(): void {
+    this.stopTokenTimer();
+    this.loadUserFromApi();
+  }
+
+  private setLocalStorage(loginResult: LoginResult): void {
+    localStorage.setItem(this.STORAGE_KEYS.ACCESS_TOKEN, loginResult.accessToken);
+    localStorage.setItem(this.STORAGE_KEYS.REFRESH_TOKEN, loginResult.refreshToken);
+    localStorage.setItem(this.STORAGE_KEYS.LOGIN_EVENT, 'login' + Math.random());
+  }
+
+  private clearLocalStorage(): void {
+    localStorage.removeItem(this.STORAGE_KEYS.ACCESS_TOKEN);
+    localStorage.removeItem(this.STORAGE_KEYS.REFRESH_TOKEN);
+    localStorage.setItem(this.STORAGE_KEYS.LOGOUT_EVENT, 'logout' + Math.random());
+  }
+
+  private isTokenValid(): boolean {
+    return this.getTokenRemainingTime() > 0;
+  }
+
+  private getTokenRemainingTime(): number {
+    const accessToken = localStorage.getItem(this.STORAGE_KEYS.ACCESS_TOKEN);
+    
     if (!accessToken) {
       return 0;
     }
-    const jwtToken = JSON.parse(atob(accessToken.split('.')[1]));
-    const expires = new Date(jwtToken.exp * 1000);
-    return expires.getTime() - Date.now();
+
+    try {
+      const jwtToken = JSON.parse(atob(accessToken.split('.')[1]));
+      const expires = new Date(jwtToken.exp * 1000);
+      return expires.getTime() - Date.now();
+    } catch {
+      return 0;
+    }
   }
 
-  private startTokenTimer() {
+  private startTokenTimer(): void {
+    this.stopTokenTimer();
+    
     const timeout = this.getTokenRemainingTime();
     this.timer = of(true)
       .pipe(
         delay(timeout),
-        tap({
-          next: () => this.refreshToken().subscribe(),
-        })
+        tap(() => this.refreshToken().subscribe())
       )
       .subscribe();
   }
 
-  private stopTokenTimer() {
+  private stopTokenTimer(): void {
     this.timer?.unsubscribe();
   }
 }

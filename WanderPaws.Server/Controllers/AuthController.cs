@@ -29,16 +29,18 @@ namespace WanderPaws.Server.Controllers
             return Ok(new { message = "The user account has been successfully created." });
         }
 
-        //public IActionResult Index()
-        //{
-        //    var user = HttpContext.User;
-        //    if (user.Identity.IsAuthenticated)
-        //    {
-        //        var userName = user.Identity.Name;
-        //        // Additional user information can be accessed here
-        //    }
-        //    return View();
-        //}
+        [HttpGet("user")]
+        [Authorize]
+        public IActionResult GetCurrentUser()
+        {
+            var user = User;
+            return Ok(new
+            {
+                Email = user.FindFirst(ClaimTypes.Email)?.Value,
+                Role = user.FindFirst(ClaimTypes.Role)?.Value,
+                OriginalEmail = user.FindFirst("OriginalEmail")?.Value
+            });
+        }
 
         [HttpPost("logout")]
         [Authorize]
@@ -147,5 +149,4 @@ namespace WanderPaws.Server.Controllers
             });
         }
     }
-
 }
