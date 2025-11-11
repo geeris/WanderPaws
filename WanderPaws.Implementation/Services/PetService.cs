@@ -29,21 +29,35 @@ namespace WanderPaws.Implementation.Services
             await dbContext.SaveChangesAsync(ct);
 
             var newPetEntity = await dbContext.Pets
+                .Include(p => p.PetType)
+                .Include(p => p.Breed)
+                .Include(p => p.Gender)
+                .Include(p => p.Age)
+                .Include(p => p.Size)
                 .Where(p => p.Id == newPet.Id)
-                .Select(p => new PetDto
-                {
-                    Id = p.Id,
-                    Name = p.Name,
-                    PetType = p.PetType.Name,
-                    Breed = p.Breed.Name,
-                    Gender = p.Gender.Name,
-                    Age = p.Age.Name,
-                    Size = p.Size.Name,
-                    ImageUrl = p.ImageUrl
-                })
-            .SingleAsync(ct);
+                .SingleAsync(ct);
 
-            return newPetEntity;
+            var newPetDto = new PetDto
+            {
+                Id = newPetEntity.Id,
+                Name = newPetEntity.Name,
+                PetType = newPetEntity.PetType.Name,
+                PetTypeId = newPetEntity.PetTypeId,
+                Breed = newPetEntity.Breed.Name,
+                BreedId = newPetEntity.BreedId,
+                Gender = newPetEntity.Gender.Name,
+                GenderId = newPetEntity.GenderId,
+                Age = newPetEntity.Age.Name,
+                AgeId = newPetEntity.AgeId,
+                Size = newPetEntity.Size.Name,
+                SizeId = newPetEntity.SizeId,
+                ImageUrl = newPetEntity.ImageUrl,
+                QrCodeBase64 = qrCodeService.GenerateQrCodeBase64($"https://127.0.0.1:4200/pets/{newPetEntity.QrCodeId}")
+            };
+
+            //QrCodeBase64 = qrCodeService.GenerateQrCodeBase64($"{appSettings.BaseUrl}/pets/{p.QrCodeId}")
+
+            return newPetDto;
         }
 
         public async Task<bool> DeactivatePetAsync(int petId, CancellationToken ct)
@@ -119,10 +133,15 @@ namespace WanderPaws.Implementation.Services
                 {
                     Id = p.Id,
                     Name = p.Name,
+                    PetTypeId = p.PetType.Id,
                     PetType = p.PetType.Name,
+                    BreedId = p.Breed.Id,
                     Breed = p.Breed.Name,
+                    GenderId = p.Gender.Id,
                     Gender = p.Gender.Name,
+                    AgeId = p.Age.Id,
                     Age = p.Age.Name,
+                    SizeId = p.Size.Id,
                     Size = p.Size.Name,
                     ImageUrl = p.ImageUrl,
                     QrCodeBase64 = qrCodeService.GenerateQrCodeBase64($"https://127.0.0.1:4200/pets/{p.QrCodeId}")
@@ -136,13 +155,7 @@ namespace WanderPaws.Implementation.Services
         public async Task<PetDto> UpdatePetAsync(UpsertPetDto pet, CancellationToken ct)
         {
             var petToUpdate = await dbContext.Pets
-                .Include(p => p.PetType)
-                .Include(p => p.Breed)
-                .Include(p => p.Gender)
-                .Include(p => p.Age)
-                .Include(p => p.Size)
-                .Where(p => p.Id == pet.Id)
-                .SingleAsync(ct);
+                .FirstAsync(p => p.Id == pet.Id, ct);
 
             petToUpdate.Name = pet.Name;
             petToUpdate.PetTypeId = pet.PetTypeId;
@@ -154,17 +167,32 @@ namespace WanderPaws.Implementation.Services
 
             await dbContext.SaveChangesAsync(ct);
 
-            var updatedPet = new PetDto
-            {
-                Id = petToUpdate.Id,
-                Name = petToUpdate.Name,
-                PetType = petToUpdate.PetType.Name,
-                Breed = petToUpdate.Breed.Name,
-                Gender = petToUpdate.Gender.Name,
-                Age = petToUpdate.Age.Name,
-                Size = petToUpdate.Size.Name,
-                ImageUrl = petToUpdate.ImageUrl
-            };
+            var updatedPet = await dbContext.Pets
+                .Include(p => p.PetType)
+                .Include(p => p.Breed)
+                .Include(p => p.Gender)
+                .Include(p => p.Age)
+                .Include(p => p.Size)
+                .Where(p => p.Id == pet.Id)
+                .Select(p => new PetDto
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    PetType = p.PetType.Name,
+                    PetTypeId = p.PetTypeId,
+                    Breed = p.Breed.Name,
+                    BreedId = p.BreedId,
+                    Gender = p.Gender.Name,
+                    GenderId = p.GenderId,
+                    Age = p.Age.Name,
+                    AgeId = p.AgeId,
+                    Size = p.Size.Name,
+                    SizeId = p.SizeId,
+                    ImageUrl = p.ImageUrl
+                })
+                .SingleAsync(ct);
+
+            updatedPet.QrCodeBase64 = qrCodeService.GenerateQrCodeBase64($"https://127.0.0.1:4200/pets/{petToUpdate.QrCodeId}");
 
             return updatedPet;
         }

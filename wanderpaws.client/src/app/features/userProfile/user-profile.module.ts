@@ -13,7 +13,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
-import { DropdownModule } from 'primeng/dropdown';
 import { InputGroupModule } from 'primeng/inputgroup';
 import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { UserInfoComponent } from './components/user-info/user-info.component';
@@ -28,7 +27,6 @@ import { FileUploadModule } from 'primeng/fileupload';
 import { SelectModule } from 'primeng/select';
 import { PaginatorModule } from 'primeng/paginator';
 import { DataViewModule } from 'primeng/dataview';
-import { PetService } from './services/pet.service';
 import { CardModule } from 'primeng/card';
 import { QrCodeUrlPipe } from '../../shared/pipes/qr-code-url.pipe';
 
@@ -58,12 +56,11 @@ import { QrCodeUrlPipe } from '../../shared/pipes/qr-code-url.pipe';
     FileUploadModule,
     SelectModule,
     DataViewModule,
-PaginatorModule,
+    PaginatorModule,
     FormsModule, ReactiveFormsModule,
     ButtonModule,
     DialogModule,
     InputTextModule,
-    DropdownModule,
     InputGroupModule, InputGroupAddonModule,
 
     
