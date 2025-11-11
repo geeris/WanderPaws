@@ -8,7 +8,8 @@ import { Breed, PetAge, PetGender, PetLookupDto, PetSize, PetType } from '../../
 import { LookupService } from '../../services/lookup.service';
 import { ActivatedRoute } from '@angular/router';
 
-// TO DO: Nakon ddavanja novog ljubimca, on je prikazan kao poslednji ali je pretposlednji ljubimac nedostupan. Tek nakon refresh, svi ljubimci su na broju
+// TO DO: Load breed select options based on the selected Pet Type
+
 @Component({
   selector: 'app-my-pets',
   templateUrl: './my-pets.component.html',
@@ -222,41 +223,6 @@ export class MyPetsComponent implements OnInit {
     });
   }
 
-  removePet(): void {
-    this.loaderService.loadingOn();
-
-    const petId: number = 5;
-
-    this.petService.deactivatePet(petId).subscribe({
-      next: () => {
-        this.pets = this.pets.filter(p => p.id !== petId);
-
-        if (this.activePet && this.activePet.id === petId) {
-          this.activePet = undefined;
-        }
-        this.mode = 'view';
-        console.log('Pet was deactivated');
-        this.notificationService.showSuccess('Pet has been deactivated');
-      },
-      error: (error: any) => {
-        console.log(`Error deactivating pet ${petId}`);
-        this.notificationService.showError('Error deactivating pet');
-      },
-      complete: () => {
-        this.loaderService.loadingOff();
-      }
-    });
-  }
-
-  downloadQrCode(): void {
-    if (!this.pets[0].qrCodeBase64) return;
-
-    const link = document.createElement('a');
-    link.href = `data:image/png;base64,${this.pets[0].qrCodeBase64}`;
-    link.download = `${this.pets[0].name}-qrcode.png`;
-    link.click();
-  }
-
   setActivePet(pet: PetDto): void {
     this.activePet = this.activePet === pet ? undefined : pet;
     this.mode = this.activePet ? 'view' : 'view';
@@ -280,7 +246,11 @@ export class MyPetsComponent implements OnInit {
     this.petForm.reset();
   }
 
-
+  cancelAdd(): void {
+    this.activePet = undefined;
+    this.mode = 'view';
+    this.petForm.reset();
+  }
 
   toggleEditMode(): void {
     this.mode = 'edit';
@@ -314,15 +284,51 @@ export class MyPetsComponent implements OnInit {
     }
   }
 
-  cancelAdd(): void {
-    this.activePet = undefined;
-    this.mode = 'view';
-    this.petForm.reset();
+  downloadQrCode(): void {
+    if (!this.pets[0].qrCodeBase64) return;
+
+    const link = document.createElement('a');
+    link.href = `data:image/png;base64,${this.pets[0].qrCodeBase64}`;
+    link.download = `${this.pets[0].name}-qrcode.png`;
+    link.click();
   }
 
   trackByPetId(index: number, pet: PetDto): number {
     return pet.id;
   }
-}
 
+  // Remove pet
+
+  confirmRemovePet(): void {
+    if (!this.activePet) return;
+
+    if (confirm(`Are you sure you want to remove ${this.activePet.name}?`)) {
+      this.removePet();
+    }
+  }
+
+  removePet(): void {
+    if (!this.activePet) return;
+
+    this.loaderService.loadingOn();
+
+    // const petId: number = 5;
+
+    this.petService.deactivatePet(this.activePet.id).subscribe({
+      next: () => {
+        this.pets = this.pets.filter(p => p.id !== this.activePet!.id);
+        this.activePet = undefined;
+        this.mode = 'view';
+        this.notificationService.showSuccess('Pet removed successfully');
+      },
+      error: (error) => {
+        console.error('Error removing pet:', error);
+        this.notificationService.showError('Failed to remove pet');
+      },
+      complete: () => {
+        this.loaderService.loadingOff();
+      }
+    });
+  }
+}
 
