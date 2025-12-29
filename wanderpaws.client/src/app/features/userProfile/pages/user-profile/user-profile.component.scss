@@ -1,5 +1,22 @@
-.pet-profile{
-    background-color:yellow;
-    padding: 20px;
-    border-radius: 100%;
-}
+.camera-btn {
+    position: absolute !important;
+    top: 16px;
+    right: 16px;
+    background-color: yellow;
+  }
+
+  .info-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  .custom-icon {
+    background: #e3f2fd;
+    color: #1976d2;
+  }
+
+  .info-value {
+    color: #666;
+  }

@@ -1,20 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { UserService } from '../../../auth/services/user.service';
-import { ActivatedRoute } from '@angular/router';
-import { NotificationService } from '../../../../core/services/notification.service';
-import { GetCurrentUserQuery, UserDto } from '../../../auth/models/user.model';
 import { LoaderService } from '../../../../core/services/loader.service';
-
-interface UserProfile {
-  fullName: string;
-  email: string;
-  phoneNumber: string;
-  address: string;
-  municipality: string;
-  zipCode: string;
-  imageUrl: string;
-}
+import { NotificationService } from '../../../../core/services/notification.service';
+import { UserService } from '../../../auth/services/user.service';
+import { GetCurrentUserQuery, UpdateUserCommand, UserDto } from '../../../auth/models/user.model';
 
 @Component({
   selector: 'app-user-info',
@@ -22,90 +11,136 @@ interface UserProfile {
   styleUrl: './user-info.component.scss'
 })
 export class UserInfoComponent implements OnInit {
-  isEditing = false;
-
   userForm!: FormGroup;
   user?: UserDto;
-  
-  profile: UserProfile = {
-    fullName: 'John Doe',
-    email: 'john.doe@example.com',
-    phoneNumber: '+381 64 123 4567',
-    address: 'Bulevar Kralja Aleksandra 73',
-    municipality: 'Vračar',
-    zipCode: '11000',
-    imageUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop'
-  };
+  mode: 'view' | 'edit' = 'view';
 
   constructor(
-      private fb: FormBuilder,
-      private notificationService: NotificationService,
-      private petService: UserService,
-      private route: ActivatedRoute,
-      private loaderService: LoaderService,
-      private userService: UserService
-    ) {
-    }
-
-  editedProfile: UserProfile = { ...this.profile };
+    private fb: FormBuilder,
+    private loaderService: LoaderService,
+    private notificationService: NotificationService,
+    private userService: UserService
+  ) { }
 
   ngOnInit(): void {
     this.initForm();
-    this.loadUser();
+    this.getuser();
   }
 
-   initForm(): void {
-      this.userForm = this.fb.nonNullable.group({
-        fullName: ['', Validators.required],
-        email: ['', [Validators.required, Validators.email]],
-        phoneNumber: ['', Validators.required],
-        addressInfo: this.fb.group({
-          address: ['', Validators.required],
-          municipality: ['', Validators.required],
-          zipCode: ['', [Validators.required, Validators.pattern(/^\d{5}$/)]]
-        }),
-        imageUrl: ['']
-      });
-    }
+  initForm(): void {
+    this.userForm = this.fb.nonNullable.group({
+      fullName: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      phoneNumber: ['', Validators.required],
+      addressInfo: this.fb.group({
+        address: [''],
+        municipality: [''],
+        zipCode: ['', [Validators.pattern(/^\d{5}$/)]]
+      }),
+      imageUrl: ['']
+    });
+  }
 
-    loadUser() {
+  getuser(): void {
     this.loaderService.loadingOn();
     const query: GetCurrentUserQuery = {};
 
     this.userService.getCurrentUser(query).subscribe({
-      next: (data: UserDto) => {
-        this.loaderService.loadingOff();
-
-        this.userForm.patchValue(data); //setValue
-        this.user = data;
+      next: (profile: UserDto) => {
+        console.log(profile);
+        this.user = profile;
+        this.populateForm();
       },
       error: (error: any) => {
+        console.error('Error loading user profile:', error);
+        this.notificationService.showError('Failed to load profile');
+      },
+      complete: () => {
         this.loaderService.loadingOff();
-        console.error('Error loading user:', error);
       }
-    })
+    });
   }
 
-    submitUser() {
+  populateForm(): void {
+    if (this.user) {
+      this.userForm.patchValue({
+        fullName: this.user.fullName,
+        email: this.user.email,
+        phoneNumber: this.user.phoneNumber,
+        addressInfo: {
+          address: this.user.address,
+          municipality: this.user.municipality,
+          zipCode: this.user.zipCode
+        },
+        // imageUrl: this.user.
+      });
+    }
+  }
+
+  submitUser(): void {
+    if (!this.userForm.get('fullName')?.valid ||
+      !this.userForm.get('email')?.valid ||
+      !this.userForm.get('phoneNumber')?.valid) {
+      this.userForm.markAllAsTouched();
+      this.notificationService.showError('Please fill in all required fields');
+      return;
     }
 
-  handleEdit(): void {
-    this.editedProfile = { ...this.profile };
-    this.isEditing = true;
+    this.updateuser();
   }
 
-  handleSave(): void {
-    this.profile = { ...this.editedProfile };
-    this.isEditing = false;
-    // Ovde možeš pozvati API za save
+  updateuser(): void {
+    if (!this.user) {
+      this.notificationService.showError('No profile loaded');
+      return;
+    }
+
+    this.loaderService.loadingOn();
+
+    const formValue = this.userForm.value;
+    const updateUserCommand: UpdateUserCommand = {
+      id: this.user.id,
+      fullName: formValue.fullName,
+      email: formValue.email,
+      phoneNumber: formValue.phoneNumber,
+      address: formValue.addressInfo.address,
+      municipality: formValue.addressInfo.municipality,
+      zipCode: formValue.addressInfo.zipCode
+    };
+
+    this.userService.updateUser(updateUserCommand).subscribe({
+      next: (updatedProfile: UserDto) => {
+        console.log(updatedProfile);
+        this.user = updatedProfile;
+        this.mode = 'view';
+        this.notificationService.showSuccess('Profile updated successfully');
+      },
+      error: (error: any) => {
+        console.error('Error updating profile:', error);
+        this.notificationService.showError('Failed to update profile');
+      },
+      complete: () => {
+        this.loaderService.loadingOff();
+      }
+    });
+  }
+
+  handleEdit(): void {
+    this.mode = 'edit';
+    this.populateForm();
   }
 
   handleCancel(): void {
-    this.editedProfile = { ...this.profile };
-    this.isEditing = false;
+    this.mode = 'view';
+
+    this.populateForm();
   }
 
-  getCurrentData(): UserProfile {
-    return this.isEditing ? this.editedProfile : this.profile;
+  get isEditing(): boolean {
+    return this.mode === 'edit';
+  }
+
+  get addressInfo(): FormGroup {
+    return this.userForm.get('addressInfo') as FormGroup;
   }
 }

@@ -38,7 +38,10 @@ namespace WanderPaws.Implementation.Services
                 Id = user.Id,
                 Email = user.Email,
                 FullName = user.FullName,
-                PhoneNumber = user.PhoneNumber
+                PhoneNumber = user.PhoneNumber,
+                Address = user.Address,
+                Municipality = user.Municipality,
+                ZipCode = user.ZipCode
             };
         }
 

@@ -63,19 +63,19 @@ export class MyPetsComponent implements OnInit {
     });
 
     this.petForm.controls['petTypeId'].valueChanges
-    .pipe(
-      filter(value => value !== null && value !== undefined)
-    )
-    .subscribe(selectedValue => {
-      this.lookupService.getBreedsByPetTypeIdAsync(selectedValue).subscribe({
-        next: (breeds: BreedDto[]) => {
-          this.breedOptions = breeds;
-        },
-        error: (error: any) => {
-          console.log('Error loading breeds:', error)
-        }
+      .pipe(
+        filter(value => value !== null && value !== undefined)
+      )
+      .subscribe(selectedValue => {
+        this.lookupService.getBreedsByPetTypeIdAsync(selectedValue).subscribe({
+          next: (breeds: BreedDto[]) => {
+            this.breedOptions = breeds;
+          },
+          error: (error: any) => {
+            console.log('Error loading breeds:', error)
+          }
+        })
       })
-    })
   }
 
   getPetLookups(): void {

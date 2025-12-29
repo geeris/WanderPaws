@@ -57,7 +57,8 @@
   background: white;
   border: 2px solid #ddd;
 }
-.qr-code-download-button{
+
+.qr-code-download-button {
   font-size: 10px;
 }
 
@@ -80,34 +81,5 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .camera-btn {
-    position: absolute !important;
-    top: 16px;
-    right: 16px;
-    background-color: yellow;
-  }
-
-  .info-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    font-size: 20px;
-  }
-
-  .pet-icon {
-    background: #e3f2fd;
-    color: #1976d2;
-  }
-
-  .info-value {
-    color: #666;
-  }
-
-  .section-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: #333;
   }
 }

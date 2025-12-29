@@ -1,7 +1,7 @@
 
 <div class="profile-container">
   <p-tabView class="profile-tabs">
-    <p-tabPanel header="Lični podaci" leftIcon="pi pi-user">
+    <p-tabPanel header="My profile" leftIcon="pi pi-user">
       <div class="tab-content">
         <!-- <app-user-info [user]="user"></app-user-info> -->
         <app-user-info></app-user-info>
@@ -10,7 +10,7 @@
     
     <p-tabPanel leftIcon="pi pi-heart">
       <ng-template pTemplate="header">
-        <span>Moji ljubimci</span>
+        <span>My pets</span>
         <!-- <p-badge 
           *ngIf="petsCount > 0" 
           [value]="petsCount.toString()" 
@@ -24,7 +24,7 @@
     
     <p-tabPanel leftIcon="pi pi-file">
       <ng-template pTemplate="header">
-        <span>Moje objave</span>
+        <span>My posts</span>
         <!-- <p-badge 
           *ngIf="postsCount > 0" 
           [value]="postsCount.toString()" 

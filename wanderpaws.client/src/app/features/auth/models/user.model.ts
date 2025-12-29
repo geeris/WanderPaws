@@ -19,3 +19,13 @@ export interface UserDto{
     municipality: string;
     zipCode: number;
 }
+
+export interface UpdateUserCommand{
+  id: number;
+    fullName: string;
+    email: string;
+    phoneNumber: string;
+    address: string;
+    municipality: string;
+    zipCode: number;
+}

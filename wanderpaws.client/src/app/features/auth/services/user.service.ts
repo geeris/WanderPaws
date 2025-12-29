@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
-import { CreateUser, GetCurrentUserQuery, UserDto } from '../models/user.model';
+import { CreateUser, GetCurrentUserQuery, UpdateUserCommand, UserDto } from '../models/user.model';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 
@@ -16,5 +16,9 @@ export class UserService {
 
    getCurrentUser(query: GetCurrentUserQuery): Observable<UserDto> {
         return this.http.get<UserDto>(`${environment.apiUrl}/api/user`)
+    }
+
+    updateUser(command: UpdateUserCommand): Observable<UserDto> {
+        return this.http.put<UserDto>(`${environment.apiUrl}/api/user`, command)
     }
 }
