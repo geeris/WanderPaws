@@ -47,7 +47,7 @@
         <!-- Header -->
         <form [formGroup]="petForm" (ngSubmit)="submitPet()">
 
-            <div class="flex justify-content-between align-items-center mb-4 col-12">
+            <div class="flex justify-content-between align-items-center mb-4">
                 <h2 class="section-title m-0">
                     {{ mode === 'add' ? 'Add New Pet' : 'Basic Info' }}
                 </h2>
@@ -64,23 +64,22 @@
 
                         <p-button 
                         label="Remove" 
-                        icon="pi pi-trash"
                         styleClass="p-button-danger p-button-sm"
                         (onClick)="confirmRemovePet()">
                         </p-button>
                     </div>
                     <!-- Edit Mode -->
                     <div *ngSwitchCase="'edit'" class="flex gap-2">
-                        <button type="submit" pButton icon="pi pi-check" label="Save"
-                            styleClass="p-button-success p-button-sm"></button>
+                        <p-button type="submit" pButton icon="pi pi-check" label="Save"
+                            styleClass="p-button-success p-button-sm"></p-button>
                         <p-button icon="pi pi-times" label="Cancel" styleClass="p-button-secondary p-button-sm"
                             (onClick)="cancelEdit()"></p-button>
                     </div>
 
                     <!-- Add Mode -->
                     <div *ngSwitchCase="'add'" class="flex gap-2">
-                        <button type="submit" pButton icon="pi pi-check" label="Create"
-                            styleClass="p-button-success p-button-sm"></button>
+                        <p-button type="submit" pButton icon="pi pi-check" label="Create"
+                            styleClass="p-button-success p-button-sm"></p-button>
                         <p-button icon="pi pi-times" label="Cancel" styleClass="p-button-secondary p-button-sm"
                             (click)="cancelAdd()"></p-button>
                     </div>

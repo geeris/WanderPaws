@@ -6,6 +6,7 @@ namespace WanderPaws.Application.Interfaces
     {
         Task<List<PetTypeDto>> GetPetTypesAsync(CancellationToken ct);
         Task<List<BreedDto>> GetBreedsAsync(CancellationToken ct);
+        Task<List<BreedDto>> GetBreedsByPetTypeIdAsync(int petTypeId, CancellationToken ct);
         Task<List<PetGenderDto>> GetPetGendersAsync(CancellationToken ct);
         Task<List<PetAgeDto>> GetPetAgesAsync(CancellationToken ct);
         Task<List<PetSizeDto>> GetPetSizesAsync(CancellationToken ct);

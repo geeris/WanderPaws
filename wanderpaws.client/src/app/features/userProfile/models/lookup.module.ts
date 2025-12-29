@@ -16,3 +16,7 @@ export interface PetLookupDto {
   genders: PetGender[];
   ages: PetAge[];
 }
+
+export interface BreedDto extends BaseLookup {
+
+}

@@ -4,9 +4,10 @@ import { PetService } from '../../services/pet.service';
 import { CreatePetCommand, PetDto, UpdatePetCommand } from '../../models/pet.module';
 import { LoaderService } from '../../../../core/services/loader.service';
 import { NotificationService } from '../../../../core/services/notification.service';
-import { Breed, PetAge, PetGender, PetLookupDto, PetSize, PetType } from '../../models/lookup.module';
+import { Breed, BreedDto, PetAge, PetGender, PetLookupDto, PetSize, PetType } from '../../models/lookup.module';
 import { LookupService } from '../../services/lookup.service';
 import { ActivatedRoute } from '@angular/router';
+import { distinctUntilChanged, filter } from 'rxjs';
 
 // TO DO: Load breed select options based on the selected Pet Type
 
@@ -54,12 +55,27 @@ export class MyPetsComponent implements OnInit {
     this.petForm = this.fb.nonNullable.group({
       name: ['', Validators.required],
       petTypeId: [<number | null>null, Validators.required],
-      breedId: [null, Validators.required],
+      breedId: [<number | null>null, Validators.required],
       sizeId: [null, Validators.required],
       genderId: [null, Validators.required],
       ageId: [null, Validators.required],
       imageUrl: ['']
     });
+
+    this.petForm.controls['petTypeId'].valueChanges
+    .pipe(
+      filter(value => value !== null && value !== undefined)
+    )
+    .subscribe(selectedValue => {
+      this.lookupService.getBreedsByPetTypeIdAsync(selectedValue).subscribe({
+        next: (breeds: BreedDto[]) => {
+          this.breedOptions = breeds;
+        },
+        error: (error: any) => {
+          console.log('Error loading breeds:', error)
+        }
+      })
+    })
   }
 
   getPetLookups(): void {
@@ -68,11 +84,9 @@ export class MyPetsComponent implements OnInit {
     this.lookupService.getPetLookups().subscribe({
       next: (petLookups: PetLookupDto) => {
         this.petTypeOptions = petLookups.petTypes;
-        this.breedOptions = petLookups.breeds;
         this.genderOptions = petLookups.genders;
         this.ageOptions = petLookups.ages;
         this.sizeOptions = petLookups.sizes;
-        console.log(this.petTypeOptions)
       },
       error: (error: any) => {
         console.log('Error loading pet lookups:', error);

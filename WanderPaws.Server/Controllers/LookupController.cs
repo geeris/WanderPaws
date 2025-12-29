@@ -44,5 +44,11 @@ namespace WanderPaws.Server.Controllers
         {
             return await mediator.Send(new GetPetLookupsQuery { }, ct);
         }
+
+        [HttpGet("pet-breeds/{petTypeId}")]
+        public async Task<List<BreedDto>> GetBreedsByPetTypeIdAsync(int petTypeId, CancellationToken ct)
+        {
+            return await mediator.Send(new GetBreedsByPetTypeIdQuery { PetTypeId = petTypeId }, ct);
+        }
     }
 }

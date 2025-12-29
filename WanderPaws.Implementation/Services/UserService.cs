@@ -38,8 +38,7 @@ namespace WanderPaws.Implementation.Services
                 Id = user.Id,
                 Email = user.Email,
                 FullName = user.FullName,
-                PhoneNumber = user.PhoneNumber,
-                CreatedOn = user.CreatedAt
+                PhoneNumber = user.PhoneNumber
             };
         }
 
@@ -53,7 +52,9 @@ namespace WanderPaws.Implementation.Services
                 Email = user.Email,
                 FullName = user.FullName,
                 PhoneNumber = user.PhoneNumber,
-                CreatedOn = user.CreatedAt
+                Address = user.Address,
+                Municipality = user.Municipality,
+                ZipCode = user.ZipCode
             };
         }
 
@@ -78,6 +79,9 @@ namespace WanderPaws.Implementation.Services
 
             userToUpdate.FullName = user.FullName;
             userToUpdate.PhoneNumber = user.PhoneNumber;
+            userToUpdate.Address = user.Address;
+            userToUpdate.Municipality = user.Municipality;
+            userToUpdate.ZipCode = user.ZipCode;
 
             await db.SaveChangesAsync(ct);
 
@@ -87,7 +91,9 @@ namespace WanderPaws.Implementation.Services
                 Email = userToUpdate.Email,
                 FullName = userToUpdate.FullName,
                 PhoneNumber = userToUpdate.PhoneNumber,
-                CreatedOn = userToUpdate.CreatedAt
+                Address = userToUpdate.Address,
+                Municipality = userToUpdate.Municipality,
+                ZipCode = userToUpdate.ZipCode
             };
         }
 

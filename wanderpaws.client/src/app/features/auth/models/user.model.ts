@@ -15,5 +15,7 @@ export interface UserDto{
     fullName: string;
     email: string;
     phoneNumber: string;
-    createdAt: Date
+    address: string;
+    municipality: string;
+    zipCode: number;
 }

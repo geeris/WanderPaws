@@ -29,6 +29,18 @@ namespace WanderPaws.Implementation.Services
                 .ToListAsync(ct);
         }
 
+        public async Task<List<BreedDto>> GetBreedsByPetTypeIdAsync(int petTypeId, CancellationToken ct)
+        {
+            return await dbContext.Breeds
+                .Where(b => b.PetTypeId == petTypeId)
+                .Select(pt => new BreedDto
+                {
+                    Id = pt.Id,
+                    Name = pt.Name
+                })
+                .ToListAsync(ct);
+        }
+
         public async Task<List<PetGenderDto>> GetPetGendersAsync(CancellationToken ct)
         {
             return await dbContext.PetGenders
