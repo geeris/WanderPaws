@@ -15,6 +15,7 @@ namespace WanderPaws.DataAccess.Configurations
             builder.Property(x => x.PhoneNumber).IsRequired();
 
             builder.HasMany(u => u.Pets).WithOne(p => p.Owner).HasForeignKey(p => p.OwnerId).OnDelete(DeleteBehavior.Restrict);
+            builder.HasMany(u => u.PetListings).WithOne(p => p.User).HasForeignKey(p => p.UserId).OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

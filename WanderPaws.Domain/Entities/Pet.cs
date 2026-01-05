@@ -18,5 +18,7 @@
         public virtual PetGender Gender { get; set; }
         public virtual PetAge Age { get; set; }
         public virtual PetSize Size { get; set; }
+
+        public virtual ICollection<PetListing> PetListings { get; set; }
     }
 }

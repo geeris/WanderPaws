@@ -4,7 +4,7 @@ using WanderPaws.Domain.Entities;
 
 namespace WanderPaws.DataAccess.Configurations
 {
-    internal class PetConfiguration : BaseActiveEntityConfiguration<Pet>
+    public class PetConfiguration : BaseActiveEntityConfiguration<Pet>
     {
         public override void ConfigureRules(EntityTypeBuilder<Pet> builder)
         {
@@ -24,6 +24,8 @@ namespace WanderPaws.DataAccess.Configurations
             builder.HasOne(p => p.Gender).WithMany(g => g.Pets).HasForeignKey(p => p.GenderId).OnDelete(deleteBehavior: DeleteBehavior.Restrict);
             builder.HasOne(p => p.Age).WithMany(g => g.Pets).HasForeignKey(p => p.AgeId).OnDelete(deleteBehavior: DeleteBehavior.Restrict);
             builder.HasOne(p => p.Size).WithMany(s => s.Pets).HasForeignKey(p => p.SizeId).OnDelete(deleteBehavior: DeleteBehavior.Restrict);
+
+            builder.HasMany(u => u.PetListings).WithOne(p => p.Pet).HasForeignKey(p => p.PetId).OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

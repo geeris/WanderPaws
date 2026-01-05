@@ -72,6 +72,17 @@ namespace WanderPaws.DataAccess
                 new() { Id = 3, Name = "Large" },
                 new() { Id = 4, Name = "Extra Large" }
             );
+
+            modelBuilder.Entity<PetListingType>().HasData(
+                new() { Id = 1, Name = "Lost" },
+                new() { Id = 2, Name = "Found" }
+            );
+
+            modelBuilder.Entity<PetListingStatus>().HasData(
+                new() { Id = 1, Name = "Active" },
+                new() { Id = 2, Name = "Resolved" },
+                new() { Id = 3, Name = "Closed" }
+            );
         }
 
         public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

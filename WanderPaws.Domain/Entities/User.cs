@@ -11,5 +11,6 @@
         public int ZipCode { get; set; }
 
         public virtual ICollection<Pet> Pets { get; set; }
+        public virtual ICollection<PetListing> PetListings { get; set; }
     }
 }

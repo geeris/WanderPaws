@@ -376,6 +376,175 @@ namespace WanderPaws.DataAccess.Migrations
                         });
                 });
 
+            modelBuilder.Entity("WanderPaws.Domain.Entities.PetListing", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(1024)
+                        .HasColumnType("nvarchar(1024)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime?>("ModifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PetId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StatusId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("TypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PetId");
+
+                    b.HasIndex("StatusId");
+
+                    b.HasIndex("TypeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PetListing");
+                });
+
+            modelBuilder.Entity("WanderPaws.Domain.Entities.PetListingStatus", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime?>("ModifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PetListingStatus");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
+                            Name = "Active"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
+                            Name = "Resolved"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
+                            Name = "Closed"
+                        });
+                });
+
+            modelBuilder.Entity("WanderPaws.Domain.Entities.PetListingType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime?>("ModifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PetListingType");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
+                            Name = "Lost"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
+                            Name = "Found"
+                        });
+                });
+
             modelBuilder.Entity("WanderPaws.Domain.Entities.PetSize", b =>
                 {
                     b.Property<int>("Id")
@@ -618,9 +787,49 @@ namespace WanderPaws.DataAccess.Migrations
                     b.Navigation("Size");
                 });
 
+            modelBuilder.Entity("WanderPaws.Domain.Entities.PetListing", b =>
+                {
+                    b.HasOne("WanderPaws.Domain.Entities.Pet", "Pet")
+                        .WithMany("PetListings")
+                        .HasForeignKey("PetId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WanderPaws.Domain.Entities.PetListingStatus", "Status")
+                        .WithMany("PetListings")
+                        .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WanderPaws.Domain.Entities.PetListingType", "Type")
+                        .WithMany("PetListings")
+                        .HasForeignKey("TypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("WanderPaws.Domain.Entities.User", "User")
+                        .WithMany("PetListings")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Pet");
+
+                    b.Navigation("Status");
+
+                    b.Navigation("Type");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("WanderPaws.Domain.Entities.Breed", b =>
                 {
                     b.Navigation("Pets");
+                });
+
+            modelBuilder.Entity("WanderPaws.Domain.Entities.Pet", b =>
+                {
+                    b.Navigation("PetListings");
                 });
 
             modelBuilder.Entity("WanderPaws.Domain.Entities.PetAge", b =>
@@ -631,6 +840,16 @@ namespace WanderPaws.DataAccess.Migrations
             modelBuilder.Entity("WanderPaws.Domain.Entities.PetGender", b =>
                 {
                     b.Navigation("Pets");
+                });
+
+            modelBuilder.Entity("WanderPaws.Domain.Entities.PetListingStatus", b =>
+                {
+                    b.Navigation("PetListings");
+                });
+
+            modelBuilder.Entity("WanderPaws.Domain.Entities.PetListingType", b =>
+                {
+                    b.Navigation("PetListings");
                 });
 
             modelBuilder.Entity("WanderPaws.Domain.Entities.PetSize", b =>
@@ -647,6 +866,8 @@ namespace WanderPaws.DataAccess.Migrations
 
             modelBuilder.Entity("WanderPaws.Domain.Entities.User", b =>
                 {
+                    b.Navigation("PetListings");
+
                     b.Navigation("Pets");
                 });
 #pragma warning restore 612, 618
