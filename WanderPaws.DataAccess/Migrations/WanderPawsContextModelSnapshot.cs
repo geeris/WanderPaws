@@ -435,7 +435,7 @@ namespace WanderPaws.DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("PetListing");
+                    b.ToTable("PetListings");
                 });
 
             modelBuilder.Entity("WanderPaws.Domain.Entities.PetListingStatus", b =>
@@ -469,7 +469,7 @@ namespace WanderPaws.DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PetListingStatus");
+                    b.ToTable("PetListingStatuses");
 
                     b.HasData(
                         new
@@ -526,7 +526,7 @@ namespace WanderPaws.DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PetListingType");
+                    b.ToTable("PetListingTypes");
 
                     b.HasData(
                         new

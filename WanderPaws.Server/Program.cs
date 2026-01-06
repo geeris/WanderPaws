@@ -70,6 +70,7 @@ builder.Services.AddHostedService<JwtRefreshTokenCache>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<IPetService, PetService>();
+builder.Services.AddScoped<IPetListingService, PetListingService>();
 builder.Services.AddScoped<ILookupService, LookupService>();
 builder.Services.AddScoped<IPasswordHasherService, PasswordHasherService>();
 builder.Services.AddScoped<IQrCodeService, QrCodeService>();

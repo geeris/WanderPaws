@@ -111,11 +111,16 @@ namespace WanderPaws.DataAccess
         }
 
         public DbSet<User> Users { get; set; }
+
         public DbSet<Pet> Pets { get; set; }
         public DbSet<PetType> PetTypes { get; set; }
         public DbSet<Breed> Breeds { get; set; }
         public DbSet<PetGender> PetGenders { get; set; }
         public DbSet<PetAge> PetAges { get; set; }
         public DbSet<PetSize> PetSizes { get; set; }
+
+        public DbSet<PetListing> PetListings { get; set; }
+        public DbSet<PetListingType> PetListingTypes { get; set; }
+        public DbSet<PetListingStatus> PetListingStatuses { get; set; }
     }
 }

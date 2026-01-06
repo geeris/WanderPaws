@@ -14,14 +14,14 @@ namespace WanderPaws.Implementation.Services
             var newPet = new Domain.Entities.Pet
             {
                 Name = pet.Name,
-                OwnerId = pet.OwnerId,
+                OwnerId = pet.OwnerId, // TO DO: should we take logged user id????
                 PetTypeId = pet.PetTypeId,
                 BreedId = pet.BreedId,
                 GenderId = pet.GenderId,
                 AgeId = pet.AgeId,
                 SizeId = pet.SizeId,
                 QrCodeId = qrCodeId,
-                ImageUrl = pet?.ImageUrl
+                ImageUrl = pet.ImageUrl
             };
 
             dbContext.Pets.Add(newPet);

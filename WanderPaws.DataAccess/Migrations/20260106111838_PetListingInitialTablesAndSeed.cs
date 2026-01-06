@@ -8,13 +8,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace WanderPaws.DataAccess.Migrations
 {
     /// <inheritdoc />
-    public partial class PetListingTableAndSeed : Migration
+    public partial class PetListingInitialTablesAndSeed : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "PetListingStatus",
+                name: "PetListingStatuses",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -27,11 +27,11 @@ namespace WanderPaws.DataAccess.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PetListingStatus", x => x.Id);
+                    table.PrimaryKey("PK_PetListingStatuses", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "PetListingType",
+                name: "PetListingTypes",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -44,11 +44,11 @@ namespace WanderPaws.DataAccess.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PetListingType", x => x.Id);
+                    table.PrimaryKey("PK_PetListingTypes", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "PetListing",
+                name: "PetListings",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -67,27 +67,27 @@ namespace WanderPaws.DataAccess.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PetListing", x => x.Id);
+                    table.PrimaryKey("PK_PetListings", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_PetListing_PetListingStatus_StatusId",
+                        name: "FK_PetListings_PetListingStatuses_StatusId",
                         column: x => x.StatusId,
-                        principalTable: "PetListingStatus",
+                        principalTable: "PetListingStatuses",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_PetListing_PetListingType_TypeId",
+                        name: "FK_PetListings_PetListingTypes_TypeId",
                         column: x => x.TypeId,
-                        principalTable: "PetListingType",
+                        principalTable: "PetListingTypes",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_PetListing_Pets_PetId",
+                        name: "FK_PetListings_Pets_PetId",
                         column: x => x.PetId,
                         principalTable: "Pets",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_PetListing_Users_UserId",
+                        name: "FK_PetListings_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
                         principalColumn: "Id",
@@ -95,7 +95,7 @@ namespace WanderPaws.DataAccess.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "PetListingStatus",
+                table: "PetListingStatuses",
                 columns: new[] { "Id", "DeletedAt", "ModifiedAt", "Name" },
                 values: new object[,]
                 {
@@ -105,7 +105,7 @@ namespace WanderPaws.DataAccess.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "PetListingType",
+                table: "PetListingTypes",
                 columns: new[] { "Id", "DeletedAt", "ModifiedAt", "Name" },
                 values: new object[,]
                 {
@@ -114,23 +114,23 @@ namespace WanderPaws.DataAccess.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_PetListing_PetId",
-                table: "PetListing",
+                name: "IX_PetListings_PetId",
+                table: "PetListings",
                 column: "PetId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PetListing_StatusId",
-                table: "PetListing",
+                name: "IX_PetListings_StatusId",
+                table: "PetListings",
                 column: "StatusId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PetListing_TypeId",
-                table: "PetListing",
+                name: "IX_PetListings_TypeId",
+                table: "PetListings",
                 column: "TypeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PetListing_UserId",
-                table: "PetListing",
+                name: "IX_PetListings_UserId",
+                table: "PetListings",
                 column: "UserId");
         }
 
@@ -138,13 +138,13 @@ namespace WanderPaws.DataAccess.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "PetListing");
+                name: "PetListings");
 
             migrationBuilder.DropTable(
-                name: "PetListingStatus");
+                name: "PetListingStatuses");
 
             migrationBuilder.DropTable(
-                name: "PetListingType");
+                name: "PetListingTypes");
         }
     }
 }
