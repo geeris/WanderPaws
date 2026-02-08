@@ -15,11 +15,13 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { providePrimeNG } from 'primeng/config';
 import Lara from '@primeuix/themes/lara';
 import { ButtonModule } from 'primeng/button';
+import { PetListingDetailComponent } from './features/pet-listing/pet-listing-detail/pet-listing-detail.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     DashboardComponent,
+    PetListingDetailComponent,
     // CategoriesModule ??
   ],
   imports: [

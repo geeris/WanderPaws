@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WanderPaws.Application.DTOs;
 using WanderPaws.Implementation.Pet.Commands;
@@ -7,7 +6,6 @@ using WanderPaws.Implementation.Pet.Queries;
 
 namespace WanderPaws.Server.Controllers
 {
-    [AllowAnonymous]
     [Route("api/[controller]")]
     [ApiController]
     public class PetController(IMediator mediator) : ControllerBase

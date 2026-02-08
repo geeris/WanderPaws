@@ -26,7 +26,7 @@ namespace WanderPaws.Implementation.Services
                         Municipality = pl.User.Municipality,
                         ZipCode = pl.User.ZipCode
                     },
-                    Pet = new PetDto
+                    PetDetails = new PetDto
                     {
                         Id = pl.Id,
                         Name = pl.Pet.Name,
@@ -46,7 +46,8 @@ namespace WanderPaws.Implementation.Services
                     Desription = pl.Description,
                     StatusId = pl.StatusId,
                     StatusName = pl.Status.Name,
-                    ImageUrl = pl.ImageUrl
+                    ImageUrl = pl.ImageUrl,
+                    CreatedAt = pl.CreatedAt
                 })
                 .ToListAsync(ct);
 
@@ -80,7 +81,7 @@ namespace WanderPaws.Implementation.Services
                         Municipality = pl.User.Municipality,
                         ZipCode = pl.User.ZipCode
                     },
-                    Pet = new PetDto
+                    PetDetails = new PetDto
                     {
                         Id = pl.Id,
                         Name = pl.Pet.Name,
@@ -126,7 +127,7 @@ namespace WanderPaws.Implementation.Services
                         Municipality = pl.User.Municipality,
                         ZipCode = pl.User.ZipCode
                     },
-                    Pet = new PetDto
+                    PetDetails = new PetDto
                     {
                         Id = pl.PetId,
                         Name = pl.Pet.Name,
@@ -174,7 +175,7 @@ namespace WanderPaws.Implementation.Services
                         Municipality = pl.User.Municipality,
                         ZipCode = pl.User.ZipCode
                     },
-                    Pet = new PetDto
+                    PetDetails = new PetDto
                     {
                         Id = pl.Id,
                         Name = pl.Pet.Name,
@@ -247,7 +248,7 @@ namespace WanderPaws.Implementation.Services
                     Municipality = newPetListingEntity.User.Municipality,
                     ZipCode = newPetListingEntity.User.ZipCode
                 },
-                Pet = new PetDto
+                PetDetails = new PetDto
                 {
                     Id = newPetListingEntity.Id,
                     Name = newPetListingEntity.Pet.Name,
@@ -305,7 +306,7 @@ namespace WanderPaws.Implementation.Services
                         Municipality = pl.User.Municipality,
                         ZipCode = pl.User.ZipCode
                     },
-                    Pet = new PetDto
+                    PetDetails = new PetDto
                     {
                         Id = pl.Id,
                         Name = pl.Pet.Name,

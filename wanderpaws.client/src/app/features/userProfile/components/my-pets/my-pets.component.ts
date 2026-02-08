@@ -102,7 +102,6 @@ export class MyPetsComponent implements OnInit {
 
     this.petService.getPetById(petId).subscribe({
       next: (pet: PetDto) => {
-        console.log(pet);
       },
       error: (error: any) => {
         console.error('Error loading pet:', error);
@@ -119,7 +118,6 @@ export class MyPetsComponent implements OnInit {
     const ownerId: number = 1;
     this.petService.getPetByOwnerId(ownerId).subscribe({
       next: (pets: PetDto[]) => {
-        console.log(pets);
         this.pets = pets;
       },
       error: (error: any) => {
@@ -215,8 +213,6 @@ export class MyPetsComponent implements OnInit {
 
     this.petService.updatePet(updatePet).subscribe({
       next: (updatedPet: PetDto) => {
-        console.log(updatedPet);
-
         // Update pet in the list
         const index = this.pets.findIndex(p => p.id === updatedPet.id);
         if (index !== -1) {

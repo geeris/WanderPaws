@@ -11,7 +11,6 @@ namespace WanderPaws.Implementation.PetListing.Command
         public int PetId { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
-        public int StatusId { get; set; }
         public string ImageUrl { get; set; }
     }
 
@@ -26,7 +25,6 @@ namespace WanderPaws.Implementation.PetListing.Command
                 PetId = request.PetId,
                 Title = request.Title,
                 Desription = request.Description,
-                StatusId = request.StatusId,
                 ImageUrl = request.ImageUrl
             };
 

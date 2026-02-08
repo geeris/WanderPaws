@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule, NgIf } from '@angular/common';
+import { CommonModule, NgIf, NgFor } from '@angular/common';
 
 import { UserProfileRoutingModule } from './user-profile-routing.module';
 import { UserProfileComponent } from './pages/user-profile/user-profile.component';
@@ -42,7 +42,7 @@ import { QrCodeUrlPipe } from '../../shared/pipes/qr-code-url.pipe';
     UserProfileRoutingModule,
     CommonModule,
     MessageModule,
-    NgIf,
+    NgIf, NgFor,
     BadgeModule,
     TieredMenuModule,
     TagModule,

@@ -7,7 +7,7 @@
         public int PetId { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
-        public int StatusId { get; set; }
+        public int StatusId { get; set; } // active / resolved/ closed
         public string ImageUrl { get; set; }
 
         public virtual PetListingType Type { get; set; }

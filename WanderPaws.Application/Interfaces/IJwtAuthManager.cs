@@ -1,7 +1,7 @@
-﻿using WanderPaws.Application.DTOs.JWT;
-using System.Collections.Immutable;
+﻿using System.Collections.Immutable;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using WanderPaws.Application.DTOs.JWT;
 
 namespace WanderPaws.Application.Interfaces
 {
@@ -12,6 +12,6 @@ namespace WanderPaws.Application.Interfaces
         JwtAuthResult Refresh(string refreshToken, string accessToken, DateTime now);
         void RemoveExpiredRefreshTokens(DateTime now);
         void RemoveRefreshTokenByUserEmail(string email);
-        (ClaimsPrincipal, JwtSecurityToken?) DecodeJwtToken(string token);
+        (ClaimsPrincipal, JwtSecurityToken) DecodeJwtToken(string token);
     }
 }

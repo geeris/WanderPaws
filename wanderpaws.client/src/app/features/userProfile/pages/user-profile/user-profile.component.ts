@@ -24,7 +24,6 @@ export class UserProfileComponent {
       // this.categories.push(response.category); // Dodajte novi element u listu
       //   }
       // )
-      console.log("dodavanje")
     }
   
     // deleteCategory(): void {

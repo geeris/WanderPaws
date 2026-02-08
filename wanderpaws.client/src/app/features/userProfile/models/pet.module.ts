@@ -36,5 +36,5 @@ export interface UpdatePetCommand{
     genderId?: number,
     ageId?: number,
     sizeId?: number,
-    imageUrl?: number
+    imageUrl?: string
 }

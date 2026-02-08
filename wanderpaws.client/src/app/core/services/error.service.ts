@@ -29,8 +29,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 export class ErrorService {
 
   getClientMessage(error: Error): string {
-    console.log(1) // invalid username or password enters here
-    console.log(error);
     if (!navigator.onLine) {
       return 'No Internet Connection';
     }
@@ -38,12 +36,10 @@ export class ErrorService {
   }
 
   getClientStack(error: Error): string {
-    console.log(2)
     return error.stack || 'No stack trace available';
   }
 
   getServerMessage(error: HttpErrorResponse): string {
-    console.log(3)
     switch (error.status) {
       case 400:
         return 'Bad Request. Please check the request and try again.';

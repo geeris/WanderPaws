@@ -1,0 +1,156 @@
+@if(petListing) {
+<div class="grid pet-card p-4 mt-2">
+
+    <!-- LEFT SIDE – Pet Image -->
+    <div class="pet-header p-3 col-12 md:col-5">
+        <img 
+            [src]="petListing.imageUrl || petListing.petDetails.imageUrl" 
+            alt="Pet Photo" 
+            class="w-full border-round-lg border-1 border-primary-500" 
+        />
+    </div>
+
+    <!-- RIGHT SIDE – PET DETAILS -->
+    <div class="col-12 md:col-7 p-3">
+        <h2 class="mb-3">{{ petListing.title }}</h2>
+
+        <!-- PET DETAILS GRID -->
+        <div class="grid">
+
+            <!-- Name -->
+            <div class="col-12 md:col-6 flex gap-3 mb-3 align-items-center">
+                <i class="pi pi-user custom-icon"></i>
+                <div>
+                    <div class="font-semibold">Name</div>
+                    <div>{{ petListing.petDetails.name }}</div>
+                </div>
+            </div>
+
+            <!-- Type -->
+            <div class="col-12 md:col-6 flex gap-3 mb-3 align-items-center">
+                <i class="pi pi-tag custom-icon"></i>
+                <div>
+                    <div class="font-semibold">Type</div>
+                    <div>{{ petListing.petDetails.petType }}</div>
+                </div>
+            </div>
+
+            <!-- Breed -->
+            <div class="col-12 md:col-6 flex gap-3 mb-3 align-items-center">
+                <i class="pi pi-inbox custom-icon"></i>
+                <div>
+                    <div class="font-semibold">Breed</div>
+                    <div>{{ petListing.petDetails.breed }}</div>
+                </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="col-12 md:col-6 flex gap-3 mb-3 align-items-center">
+                <i class="pi pi-venus-mars custom-icon"></i>
+                <div>
+                    <div class="font-semibold">Gender</div>
+                    <div>{{ petListing.petDetails.gender }}</div>
+                </div>
+            </div>
+
+            <!-- Age -->
+            <div class="col-12 md:col-6 flex gap-3 mb-3 align-items-center">
+                <i class="pi pi-calendar custom-icon"></i>
+                <div>
+                    <div class="font-semibold">Age</div>
+                    <div>{{ petListing.petDetails.age }}</div>
+                </div>
+            </div>
+
+            <!-- Size -->
+            <div class="col-12 md:col-6 flex gap-3 mb-3 align-items-center">
+                <i class="pi pi-expand custom-icon"></i>
+                <div>
+                    <div class="font-semibold">Size</div>
+                    <div>{{ petListing.petDetails.size }}</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LISTING INFORMATION (NEW SECTION) -->
+    <div class="col-12 mt-4 p-3 border-round-lg border-1 border-gray-300">
+        <h3 class="mb-3">Listing Information</h3>
+
+        <div class="grid">
+
+            <!-- Type Name -->
+            <div class="col-12 md:col-6 mb-3">
+                <strong>Listing Type:</strong>
+                <div>{{ petListing.typeName }}</div>
+            </div>
+
+            <!-- Status -->
+            <div class="col-12 md:col-6 mb-3">
+                <strong>Status:</strong>
+                <div>{{ petListing.statusName }}</div>
+            </div>
+
+            <!-- Created At -->
+            <div class="col-12 md:col-6 mb-3">
+                <strong>Created At:</strong>
+                <div>{{ petListing.createdAt | date:'dd.MM.yyyy HH:mm' }}</div>
+            </div>
+
+            <!-- Modified At -->
+            <div class="col-12 md:col-6 mb-3" *ngIf="petListing.modifiedAt">
+                <strong>Last Updated:</strong>
+                <div>{{ petListing.modifiedAt | date:'dd.MM.yyyy HH:mm' }}</div>
+            </div>
+
+            <!-- Description -->
+            <div class="col-12 mt-2">
+                <strong>Description:</strong>
+                <p class="mt-1">{{ petListing.description }}</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTACT OWNER -->
+    <div class="col-12 mt-4 p-3 border-round-lg border-1 border-gray-300">
+        <h3 class="mb-3">Contact Owner</h3>
+
+        <div class="grid">
+
+            <div class="col-12 md:col-6 mb-2">
+                <strong>Full Name:</strong>
+                <div>{{ petListing.userDetails.fullName }}</div>
+            </div>
+
+            <div class="col-12 md:col-6 mb-2">
+                <strong>Email:</strong>
+                <div>{{ petListing.userDetails.email }}</div>
+            </div>
+
+            <div class="col-12 md:col-6 mb-2">
+                <strong>Phone:</strong>
+                <div>{{ petListing.userDetails.phoneNumber }}</div>
+            </div>
+
+            <div class="col-12 md:col-6 mb-2">
+                <strong>Address:</strong>
+                <div>{{ petListing.userDetails.address }}</div>
+            </div>
+
+            <div class="col-12 md:col-6 mb-2">
+                <strong>Municipality:</strong>
+                <div>{{ petListing.userDetails.municipality }}</div>
+            </div>
+
+            <div class="col-12 md:col-6 mb-2">
+                <strong>ZIP code:</strong>
+                <div>{{ petListing.userDetails.zipCode }}</div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+}

@@ -47,7 +47,6 @@ export class UserInfoComponent implements OnInit {
 
     this.userService.getCurrentUser(query).subscribe({
       next: (profile: UserDto) => {
-        console.log(profile);
         this.user = profile;
         this.populateForm();
       },
@@ -110,7 +109,6 @@ export class UserInfoComponent implements OnInit {
 
     this.userService.updateUser(updateUserCommand).subscribe({
       next: (updatedProfile: UserDto) => {
-        console.log(updatedProfile);
         this.user = updatedProfile;
         this.mode = 'view';
         this.notificationService.showSuccess('Profile updated successfully');
